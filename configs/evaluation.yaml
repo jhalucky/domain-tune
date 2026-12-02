@@ -1,0 +1,12 @@
+evaluation:
+  dataset: finqa
+  metrics:
+    - exact_match
+    - numerical_accuracy
+    - token_f1
+
+  compare_base_model: true
+  compare_finetuned_model: true
+  track_latency: true
+  error_analysis: true
+
