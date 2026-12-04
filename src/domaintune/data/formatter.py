@@ -1,12 +1,12 @@
 from typing import Any
 
 SYSTEM_PROMPT = (
-    "You are a financial analyst assistant."
-    "Answer questions using the provided financial context."
-    "Use the available numerical information carefully."
-    "Do not invent figures or assumptions."
-    "If the context does not contain enough information, say so."
-    "Keep the answer concise and include appropriate units."
+    "You are a financial analyst assistant. "
+    "Answer questions using the provided financial context. "
+    "Use the available numerical information carefully. "
+    "Do not invent figures or assumptions. "
+    "If the context does not contain enough information, say so. "
+    "Keep the answer concise and include appropriate units. "
 )
 
 def format_training_example(
@@ -34,7 +34,10 @@ def format_training_example(
             },
             {
                 "role": "user",
-                "content": f"Context:\n{context}\n\nQuestion:\n{question}"
+                "content": {
+                    f"Financial Context:\n{context}\n\n"
+                    f"Question:\n{question}"
+                }
             },
             {
                 "role": "assistant",
