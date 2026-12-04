@@ -20,10 +20,13 @@ def load_tokenizer(model_name: str = DEFAULT_MODEL_NAME):
 
 def create_quantization_config():
 
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA GPU is required.")
+
+    major, _ = torch.cuda.get_device_capability()
+
     compute_dtype = (
-        torch.bfloat16
-        if torch.cuda.is_available() and torch.cuda.is_bf16_supported()
-        else torch.float16
+        torch.bfloat16 if major >= 8 else torch.float16
     )
 
     return BitsAndBytesConfig(
