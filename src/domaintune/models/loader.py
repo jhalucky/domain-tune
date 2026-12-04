@@ -18,8 +18,8 @@ def load_tokenizer(model_name: str = DEFAULT_MODEL_NAME):
 
     return tokenizer
 
-def create_quantization_config():
 
+def create_quantization_config():
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA GPU is required.")
 
@@ -31,10 +31,11 @@ def create_quantization_config():
 
     return BitsAndBytesConfig(
         load_in_4bit=True,
-        bnb_4bit_compute_dtype="nf4",
+        bnb_4bit_quant_type="nf4",
         bnb_4bit_use_double_quant=True,
         bnb_4bit_compute_dtype=compute_dtype,
     )
+
 
 
 def load_base_model(
