@@ -67,20 +67,24 @@ def tokenize_training_example(
         raise ValueError("No assistant target tokens found.")
 
     # Reserve room for assistant tokens.
-    if common_prefix_length >= max_seq_length:
-        raise ValueError("Prompt exceeds the maximum sequence length.")
+    if common_prefix_length >= len(full_ids):
+        raise ValueError("No assistant target tokens found.")
 
-    input_ids = full_ids[:max_seq_length]
+    if len(full_ids) > max_seq_length:
+        raise ValueError(
+            f"Conversation exceeds maximum sequence length: "
+            f"{len(full_ids)} > {max_seq_length}."
+        )
+
+    input_ids = full_ids
 
     labels = (
         [IGNORE_INDEX] * common_prefix_length
-        + full_ids[common_prefix_length:max_seq_length]
+        + full_ids[common_prefix_length:]
     )
 
     if not any(label != IGNORE_INDEX for label in labels):
-        raise ValueError(
-            "No assistant target tokens remain after truncation."
-        )
+        raise ValueError("No assistant target tokens found.")
 
     return {
         "input_ids": input_ids,

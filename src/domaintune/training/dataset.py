@@ -50,13 +50,18 @@ def load_tokenized_split(
             if not line.strip():
                 continue
 
+            example_id = f"line-{line_number}"
+
             try:
                 example = json.loads(line)
 
                 if not isinstance(example, dict):
                     raise ValueError("Example must be a dictionary.")
 
-                example_id = example.get("id", f"line-{line_number}")
+                example_id = example.get(
+                    "id",
+                    f"line-{line_number}",
+                )
 
                 tokenized = tokenize_training_example(
                     example,
@@ -68,12 +73,9 @@ def load_tokenized_split(
 
             except (json.JSONDecodeError, ValueError, TypeError) as error:
                 rejected_examples.append({
-                    "id": example_id if "example_id" in locals() else f"line-{line_number}",
+                    "id": example_id,
                     "line": line_number,
                     "error": str(error),
                 })
-
-            finally:
-                example_id = None
 
     return tokenized_examples, rejected_examples
