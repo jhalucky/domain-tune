@@ -24,7 +24,7 @@ def create_lora_config(
 
     return LoraConfig(
         task_type=TaskType.CAUSAL_LM,
-        r=rank,
+        r=rank, 
         lora_alpha=alpha,
         lora_dropout=dropout,
         bias="none",
