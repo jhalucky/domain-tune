@@ -12,10 +12,20 @@ class FakeTokenizer:
         tokenize=True,
         add_generation_prompt=False,
     ):
-        if add_generation_prompt:
-            return [1, 2, 3, 4]
+        if not tokenize:
+            return (
+                "PROMPT"
+                if add_generation_prompt
+                else "PROMPTANSWER"
+            )
 
-        return [1, 2, 3, 4, 5, 6, 7]
+        raise NotImplementedError
+
+    def __call__(self, text, add_special_tokens=False):
+        return {
+            "input_ids": [ord(char) for char in text]
+        }
+
 
 
 def test_masks_prompt_tokens():
@@ -30,19 +40,17 @@ def test_masks_prompt_tokens():
     result = tokenize_training_example(
         example,
         FakeTokenizer(),
-        max_seq_length=10,
+        max_seq_length=20,
     )
 
-    assert result["input_ids"] == [1, 2, 3, 4, 5, 6, 7]
-    assert result["labels"] == [
-        IGNORE_INDEX,
-        IGNORE_INDEX,
-        IGNORE_INDEX,
-        IGNORE_INDEX,
-        5,
-        6,
-        7,
+    assert result["input_ids"] == [
+        ord(char) for char in "PROMPTANSWER"
     ]
+
+    assert result["labels"] == (
+        [IGNORE_INDEX] * len("PROMPT")
+        + [ord(char) for char in "ANSWER"]
+    )
 
 
 def test_rejects_missing_messages():

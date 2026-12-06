@@ -12,7 +12,7 @@ def tokenize_training_example(
     tokenizer: PreTrainedTokenizerBase,
     max_seq_length: int,
 ) -> dict[str, list[int]]:
-    """Tokenize a conversation and mask all non-assistant tokens."""
+    """Tokenize a conversation and mask non-assistant tokens."""
 
     messages = example.get("messages")
 
@@ -25,37 +25,62 @@ def tokenize_training_example(
     if max_seq_length <= 0:
         raise ValueError("max_seq_length must be positive.")
 
-    prompt_ids = tokenizer.apply_chat_template(
+    # Render prompt and complete conversation as text.
+    prompt_text = tokenizer.apply_chat_template(
         messages[:-1],
-        tokenize=True,
+        tokenize=False,
         add_generation_prompt=True,
     )
 
-    full_ids = tokenizer.apply_chat_template(
+    full_text = tokenizer.apply_chat_template(
         messages,
-        tokenize=True,
+        tokenize=False,
         add_generation_prompt=False,
     )
 
-    prompt_length = len(prompt_ids)
-
-    if full_ids[:prompt_length] != prompt_ids:
+    if not full_text.startswith(prompt_text):
         raise ValueError(
-            "Prompt tokens are not a prefix of full conversation tokens."
+            "Prompt text is not a prefix of the full conversation."
         )
 
-    if prompt_length >= max_seq_length:
+    # Tokenize both rendered strings without adding special tokens.
+    prompt_ids = tokenizer(
+        prompt_text,
+        add_special_tokens=False,
+    )["input_ids"]
+
+    full_ids = tokenizer(
+        full_text,
+        add_special_tokens=False,
+    )["input_ids"]
+
+    # Find the longest common token prefix.
+    common_prefix_length = 0
+
+    for prompt_token, full_token in zip(prompt_ids, full_ids):
+        if prompt_token != full_token:
+            break
+
+        common_prefix_length += 1
+
+    if common_prefix_length >= len(full_ids):
+        raise ValueError("No assistant target tokens found.")
+
+    # Reserve room for assistant tokens.
+    if common_prefix_length >= max_seq_length:
         raise ValueError("Prompt exceeds the maximum sequence length.")
 
     input_ids = full_ids[:max_seq_length]
 
     labels = (
-        [IGNORE_INDEX] * prompt_length
-        + full_ids[prompt_length:max_seq_length]
+        [IGNORE_INDEX] * common_prefix_length
+        + full_ids[common_prefix_length:max_seq_length]
     )
 
     if not any(label != IGNORE_INDEX for label in labels):
-        raise ValueError("No assistant target tokens remain after truncation.")
+        raise ValueError(
+            "No assistant target tokens remain after truncation."
+        )
 
     return {
         "input_ids": input_ids,
