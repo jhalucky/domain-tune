@@ -39,8 +39,9 @@ def test_numerical_accuracy_with_verbose_answer():
 
 
 def test_extract_number_uses_final_number():
-    from domaintune.evaluation.metrics import extract_number
     from decimal import Decimal
+
+    from domaintune.evaluation.metrics import extract_number
 
     assert extract_number("Revenue: 555.3, previous: 536.7, change: 18.6") == Decimal("18.6")
 

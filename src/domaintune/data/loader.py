@@ -21,11 +21,11 @@ def load_finqa_split(split: str) -> list[dict[str, Any]]:
         records = json.load(file)
 
     if not isinstance(records, list):
-        raise ValueError(f"{split}.json must contain a JSON list")
+        raise TypeError(f"{split}.json must contain a JSON list")
 
     for index, record in enumerate(records):
         if not isinstance(record, dict):
-            raise ValueError(f"Record {index} must be a dictionary")
+            raise TypeError(f"Record {index} must be a dictionary")
 
         missing = REQUIRED_TOP_LEVEL - record.keys()
 
@@ -35,7 +35,7 @@ def load_finqa_split(split: str) -> list[dict[str, Any]]:
         qa = record["qa"]
 
         if not isinstance(qa, dict):
-            raise ValueError(f"Record {index} 'qa' field must be a dictionary")
+            raise TypeError(f"Record {index} 'qa' field must be a dictionary")
 
         missing_qa = REQUIRED_QA_FIELDS - qa.keys()
         if missing_qa:

@@ -2,8 +2,8 @@
 import pytest
 
 from domaintune.data.formatter import format_training_example
-from domaintune.data.preprocess import preprocess_record
 from domaintune.data.loader import load_finqa_split
+from domaintune.data.preprocess import preprocess_record
 
 
 def test_format_training_example():

@@ -2,7 +2,6 @@
 from collections import Counter
 from typing import Any
 
-
 REQUIRED_MESSAGES = {"system", "user", "assistant"}
 
 

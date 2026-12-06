@@ -7,7 +7,7 @@ from domaintune.data.loader import load_finqa_split
 
 
 def test_loader_validates_every_record(tmp_path, monkeypatch):
-    import domaintune.data.loader as loader
+    from domaintune.data import loader
 
     monkeypatch.setattr(loader, "RAW_DATA_DIR", tmp_path)
 

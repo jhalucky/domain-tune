@@ -3,7 +3,6 @@ import math
 import re
 from decimal import Decimal, InvalidOperation
 
-
 NUMBER_PATTERN = (
     r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
 )

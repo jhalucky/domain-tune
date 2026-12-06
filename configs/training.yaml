@@ -18,6 +18,10 @@ training:
   warmup_ratio: 0.03
   weight_decay: 0.01
   lr_scheduler_type: cosine
+  load_best_model_at_end: true
+  metric_for_best_model: eval_loss
+  greater_is_better: false
+  resume_from_checkpoint: false
 
 quantization:
   load_in_4bit: true

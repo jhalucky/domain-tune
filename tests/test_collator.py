@@ -10,7 +10,7 @@ class FakeTokenizer:
 
 
 def test_dynamic_padding():
-    torch = pytest.importorskip("torch")
+    pytest.importorskip("torch")
 
     collator = CausalLMCollator(
         tokenizer=FakeTokenizer(),

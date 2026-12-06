@@ -2,11 +2,10 @@
 import json
 from pathlib import Path
 
+from domaintune.data.formatter import format_training_example
 from domaintune.data.loader import load_finqa_split
 from domaintune.data.preprocess import preprocess_record
-from domaintune.data.formatter import format_training_example
 from domaintune.data.validation import validate_dataset
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = PROJECT_ROOT / "data" / "processed"

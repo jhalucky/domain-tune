@@ -5,7 +5,6 @@ from typing import Any
 
 from domaintune.training.trainer import tokenize_training_example
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PROCESSED_DATA_DIR = PROJECT_ROOT / "data" / "processed"
 
@@ -56,7 +55,7 @@ def load_tokenized_split(
                 example = json.loads(line)
 
                 if not isinstance(example, dict):
-                    raise ValueError("Example must be a dictionary.")
+                    raise TypeError("Example must be a dictionary.")
 
                 example_id = example.get(
                     "id",

@@ -4,7 +4,6 @@ from typing import Any
 
 import yaml
 
-
 ROOT_DIR = Path(__file__).resolve().parents[2]
 CONFIG_DIR = ROOT_DIR / "configs"
 
@@ -26,7 +25,7 @@ def load_config(name: str) -> dict[str, Any]:
         config = yaml.safe_load(file)
 
     if not isinstance(config, dict):
-        raise ValueError(
+        raise TypeError(
             f"Configuration '{name}' must contain a YAML mapping."
         )
 

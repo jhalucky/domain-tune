@@ -23,13 +23,19 @@ class TrainingConfig:
     warmup_ratio: float
     weight_decay: float
     lr_scheduler_type: str
+    load_best_model_at_end: bool
+    metric_for_best_model: str
+    greater_is_better: bool
+    resume_from_checkpoint: bool
 
     @classmethod
     def from_dict(cls, config: dict[str, Any]) -> "TrainingConfig":
         training = config.get("training")
 
         if not isinstance(training, dict):
-            raise ValueError("Missing or invalid training configuration.")
+            raise ValueError( # noqa: TRY004
+                "Missing or invalid training configuration."
+                )
 
         required_fields = {
             "method",

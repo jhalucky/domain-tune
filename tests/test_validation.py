@@ -1,7 +1,7 @@
 
 from domaintune.data.validation import (
-    validate_example,
     validate_dataset,
+    validate_example,
 )
 
 

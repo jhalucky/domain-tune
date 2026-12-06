@@ -1,13 +1,10 @@
 
+from pathlib import Path
 from typing import Any
 
 from transformers import PreTrainedTokenizerBase
 
-from pathlib import Path
-from typing import Any
-
 from domaintune.training.config import TrainingConfig
-
 
 IGNORE_INDEX = -100
 
@@ -71,9 +68,6 @@ def tokenize_training_example(
     if common_prefix_length >= len(full_ids):
         raise ValueError("No assistant target tokens found.")
 
-    # Reserve room for assistant tokens.
-    if common_prefix_length >= len(full_ids):
-        raise ValueError("No assistant target tokens found.")
 
     if len(full_ids) > max_seq_length:
         raise ValueError(
@@ -117,6 +111,20 @@ def train_model(
     if not getattr(model, "is_loaded_in_4bit", False):
         raise ValueError("Model must be loaded in 4-bit for QLoRA.")
 
+    trainable_parameters = [
+        name
+        for name, parameter in model.named_parameters()
+        if parameter.requires_grad
+    ]
+
+    if not trainable_parameters:
+        raise ValueError("Model has no trainable parameters.")
+
+    if not all("lora_" in name for name in trainable_parameters):
+        raise ValueError(
+        "Expected only LoRA adapter parameters to be trainable."
+        )
+
     # Heavy dependencies are imported only when training starts.
     from transformers import (
         Trainer,
@@ -151,7 +159,9 @@ def train_model(
         report_to="none",
         remove_unused_columns=False,
         group_by_length=False,
-        load_best_model_at_end=False,
+        load_best_model_at_end=config.load_best_model_at_end,
+        metric_for_best_model=config.metric_for_best_model,
+        greater_is_better=config.greater_is_better,
     )
 
     data_collator = CausalLMCollator(tokenizer=tokenizer)
@@ -164,7 +174,11 @@ def train_model(
         data_collator=data_collator,
     )
 
-    train_result = trainer.train()
+    train_result = trainer.train(
+        resume_from_checkpoint=True
+        if config.resume_from_checkpoint
+        else None
+    )
 
     trainer.save_model(str(output_path / "final_adapter"))
     tokenizer.save_pretrained(str(output_path / "final_adapter"))

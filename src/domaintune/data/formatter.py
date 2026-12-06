@@ -1,7 +1,6 @@
 
 from typing import Any
 
-
 SYSTEM_PROMPT = (
     "You are a financial analysis assistant. "
     "Answer questions using only the provided financial context. "

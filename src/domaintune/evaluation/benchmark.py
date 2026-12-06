@@ -1,7 +1,6 @@
 
 import json
 import time
-
 from contextlib import nullcontext
 from pathlib import Path
 from typing import Any
@@ -34,8 +33,7 @@ def extract_example(example: dict[str, Any]) -> dict[str, str]:
 
     context = context.strip()
 
-    if context.startswith("Financial Context:\n"):
-        context = context[len("Financial Context:\n"):]
+    context = context.removeprefix("Financial Context:\n")
 
     if not context or not question.strip() or not reference:
         raise ValueError("Context, question, and answer cannot be empty.")
