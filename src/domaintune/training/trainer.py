@@ -12,7 +12,7 @@ def tokenize_training_example(
     tokenizer: PreTrainedTokenizerBase,
     max_seq_length: int,
 ) -> dict[str, list[int]]:
-    """Tokenize a chat example and calculate assistant-only labels."""
+    """Tokenize a conversation and mask all non-assistant tokens."""
 
     messages = example.get("messages")
 
@@ -25,34 +25,28 @@ def tokenize_training_example(
     if max_seq_length <= 0:
         raise ValueError("max_seq_length must be positive.")
 
-    prompt_messages = messages[:-1]
-
-    # Render the conversation up to the assistant response.
     prompt_ids = tokenizer.apply_chat_template(
-        prompt_messages,
+        messages[:-1],
         tokenize=True,
         add_generation_prompt=True,
     )
 
-    # Render the complete conversation.
     full_ids = tokenizer.apply_chat_template(
         messages,
         tokenize=True,
         add_generation_prompt=False,
     )
 
-    # Identify the assistant response boundary.
     prompt_length = len(prompt_ids)
 
-    # Reject examples where the prompt itself exceeds the limit.
-    if prompt_length >= max_seq_length:
-        return {
-            "input_ids": [],
-            "attention_mask": [],
-            "labels": [],
-        }
+    if full_ids[:prompt_length] != prompt_ids:
+        raise ValueError(
+            "Prompt tokens are not a prefix of full conversation tokens."
+        )
 
-    # Truncate the complete sequence.
+    if prompt_length >= max_seq_length:
+        raise ValueError("Prompt exceeds the maximum sequence length.")
+
     input_ids = full_ids[:max_seq_length]
 
     labels = (
@@ -60,10 +54,11 @@ def tokenize_training_example(
         + full_ids[prompt_length:max_seq_length]
     )
 
-    attention_mask = [1] * len(input_ids)
+    if not any(label != IGNORE_INDEX for label in labels):
+        raise ValueError("No assistant target tokens remain after truncation.")
 
     return {
         "input_ids": input_ids,
-        "attention_mask": attention_mask,
+        "attention_mask": [1] * len(input_ids),
         "labels": labels,
     }
