@@ -26,7 +26,6 @@ class CausalLMCollator:
         self,
         features: list[dict[str, list[int]]],
     ) -> dict[str, Any]:
-        import torch
 
         if not features:
             raise ValueError("Batch cannot be empty.")
@@ -82,6 +81,9 @@ class CausalLMCollator:
                 feature["labels"]
                 + [IGNORE_INDEX] * padding_length
             )
+
+        # Import only after validation and padding.
+        import torch
 
         return {
             "input_ids": torch.tensor(input_ids, dtype=torch.long),
