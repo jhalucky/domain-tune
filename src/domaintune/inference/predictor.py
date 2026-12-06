@@ -1,27 +1,29 @@
 
-import torch
-from transformers import PreTrainedModel, PreTrainedTokenizerBase
+from typing import Any
 
 from domaintune.data.formatter import SYSTEM_PROMPT
 
 
 def generate_answer(
-    model: PreTrainedModel,
-    tokenizer: PreTrainedTokenizerBase,
+    model: Any,
+    tokenizer: Any,
     context: str,
     question: str,
     max_new_tokens: int = 128,
 ) -> str:
     """Generate a concise answer to a financial question."""
 
-    if not context.strip():
+    if not isinstance(context, str) or not context.strip():
         raise ValueError("Financial context cannot be empty.")
 
-    if not question.strip():
-        raise ValueError("Question cannot be empty.")
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("question cannot be empty")
 
     if max_new_tokens <= 0:
         raise ValueError("max_new_tokens must be positive.")
+
+    # Import only when actual inference is requested.
+    import torch
 
     messages = [
         {
@@ -50,6 +52,7 @@ def generate_answer(
     )
 
     device = model.get_input_embeddings().weight.device
+
     inputs = {
         key: value.to(device)
         for key, value in inputs.items()
