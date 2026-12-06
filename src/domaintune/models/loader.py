@@ -61,3 +61,18 @@ def load_base_model(
     model.config.use_cache = False
 
     return model
+
+
+def prepare_model_for_qlora(model):
+    """Prepare a quantized model for LoRA fine-tuning."""
+
+    from peft import prepare_model_for_kbit_training
+
+    model = prepare_model_for_kbit_training(
+        model,
+        use_gradient_checkpointing=True,
+    )
+
+    model.config.use_cache = False
+
+    return model
