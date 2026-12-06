@@ -31,3 +31,26 @@ def test_token_f1():
 
 def test_token_f1_no_overlap():
     assert token_f1("profit increased", "revenue decreased") == 0.0
+
+
+def test_numerical_accuracy_with_verbose_answer():
+    prediction = "The net change was $555.3 - $536.7 = $18.6 million."
+    assert numerical_accuracy(prediction, "18.6") == 1.0
+
+
+def test_extract_number_uses_final_number():
+    from domaintune.evaluation.metrics import extract_number
+    from decimal import Decimal
+
+    assert extract_number("Revenue: 555.3, previous: 536.7, change: 18.6") == Decimal("18.6")
+
+
+def test_numerical_accuracy_with_percentage():
+    assert numerical_accuracy("The answer is approximately 60.3%", "60.3%") == 1.0
+
+
+def test_extract_number_without_numbers():
+    from domaintune.evaluation.metrics import extract_number
+
+    assert extract_number("Insufficient information.") is None
+

@@ -9,7 +9,7 @@ def generate_answer(
     tokenizer: Any,
     context: str,
     question: str,
-    max_new_tokens: int = 128,
+    max_new_tokens: int = 256,
 ) -> str:
     """Generate a concise answer to a financial question."""
 
@@ -17,19 +17,15 @@ def generate_answer(
         raise ValueError("Financial context cannot be empty.")
 
     if not isinstance(question, str) or not question.strip():
-        raise ValueError("question cannot be empty")
+        raise ValueError("Question cannot be empty.")
 
     if max_new_tokens <= 0:
         raise ValueError("max_new_tokens must be positive.")
 
-    # Import only when actual inference is requested.
     import torch
 
     messages = [
-        {
-            "role": "system",
-            "content": SYSTEM_PROMPT,
-        },
+        {"role": "system", "content": SYSTEM_PROMPT},
         {
             "role": "user",
             "content": (
@@ -52,7 +48,6 @@ def generate_answer(
     )
 
     device = model.get_input_embeddings().weight.device
-
     inputs = {
         key: value.to(device)
         for key, value in inputs.items()
@@ -65,6 +60,7 @@ def generate_answer(
             **inputs,
             max_new_tokens=max_new_tokens,
             do_sample=False,
+            use_cache=True,
             pad_token_id=tokenizer.pad_token_id,
             eos_token_id=tokenizer.eos_token_id,
         )

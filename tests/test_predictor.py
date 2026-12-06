@@ -10,7 +10,7 @@ def test_empty_context_is_rejected():
 
 
 def test_empty_question_is_rejected():
-    with pytest.raises(ValueError, match="question cannot be empty"):
+    with pytest.raises(ValueError, match="Question cannot be empty."):
         generate_answer(None, None, "Revenue was $500 million.", "")
 
 
