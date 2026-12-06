@@ -4,36 +4,33 @@ import re
 from decimal import Decimal, InvalidOperation
 
 
+NUMBER_PATTERN = (
+    r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?"
+)
+
+
 def normalize_answer(answer: str) -> str:
     """Normalize an answer for exact string comparison."""
     answer = str(answer).strip().lower()
     answer = answer.replace(",", "")
     answer = re.sub(r"\s+", " ", answer)
-    answer = answer.rstrip(".")
-    return answer
-
-
-def exact_match(prediction: str, reference: str) -> float:
-    """Return 1.0 for an exact normalized match, otherwise 0.0."""
-    return float(
-        normalize_answer(prediction) == normalize_answer(reference)
-    )
+    return answer.rstrip(".")
 
 
 def extract_number(answer: str) -> Decimal | None:
-    """Extract a single numerical value from an answer."""
+    """Extract the final numerical value from an answer.
+
+    This is a heuristic for verbose model outputs. It assumes
+    the final numerical value represents the proposed answer.
+    """
     cleaned = str(answer).replace(",", "")
+    matches = re.findall(NUMBER_PATTERN, cleaned)
 
-    matches = re.findall(
-        r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?",
-        cleaned,
-    )
-
-    if len(matches) != 1:
+    if not matches:
         return None
 
     try:
-        return Decimal(matches[0])
+        return Decimal(matches[-1])
     except InvalidOperation:
         return None
 
@@ -44,7 +41,7 @@ def numerical_accuracy(
     rel_tol: float = 1e-4,
     abs_tol: float = 1e-4,
 ) -> float:
-    """Compare numerical values using relative and absolute tolerance."""
+    """Compare the final predicted number with the reference."""
     predicted_number = extract_number(prediction)
     reference_number = extract_number(reference)
 
@@ -58,6 +55,13 @@ def numerical_accuracy(
             rel_tol=rel_tol,
             abs_tol=abs_tol,
         )
+    )
+
+
+def exact_match(prediction: str, reference: str) -> float:
+    """Return 1.0 for a normalized exact match."""
+    return float(
+        normalize_answer(prediction) == normalize_answer(reference)
     )
 
 
