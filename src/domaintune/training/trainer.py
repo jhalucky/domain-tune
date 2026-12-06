@@ -3,6 +3,11 @@ from typing import Any
 
 from transformers import PreTrainedTokenizerBase
 
+from pathlib import Path
+from typing import Any
+
+from domaintune.training.config import TrainingConfig
+
 
 IGNORE_INDEX = -100
 
@@ -90,4 +95,85 @@ def tokenize_training_example(
         "input_ids": input_ids,
         "attention_mask": [1] * len(input_ids),
         "labels": labels,
+    }
+
+
+def train_model(
+    model: Any,
+    tokenizer: Any,
+    train_dataset: list[dict[str, list[int]]],
+    eval_dataset: list[dict[str, list[int]]],
+    config: TrainingConfig,
+    output_dir: str | Path = "experiments/qlora",
+) -> dict[str, Any]:
+    """Train a QLoRA model using Hugging Face Trainer."""
+
+    if not train_dataset:
+        raise ValueError("Training dataset cannot be empty.")
+
+    if not eval_dataset:
+        raise ValueError("Evaluation dataset cannot be empty.")
+
+    if not getattr(model, "is_loaded_in_4bit", False):
+        raise ValueError("Model must be loaded in 4-bit for QLoRA.")
+
+    # Heavy dependencies are imported only when training starts.
+    from transformers import (
+        Trainer,
+        TrainingArguments,
+    )
+
+    from domaintune.training.collator import CausalLMCollator
+
+    output_path = Path(output_dir)
+    output_path.mkdir(parents=True, exist_ok=True)
+
+    training_args = TrainingArguments(
+        output_dir=str(output_path),
+        num_train_epochs=config.num_epochs,
+        learning_rate=config.learning_rate,
+        per_device_train_batch_size=config.per_device_train_batch_size,
+        per_device_eval_batch_size=1,
+        gradient_accumulation_steps=config.gradient_accumulation_steps,
+        gradient_checkpointing=config.gradient_checkpointing,
+        fp16=config.fp16,
+        bf16=config.bf16,
+        logging_steps=config.logging_steps,
+        eval_strategy=config.evaluation_strategy,
+        eval_steps=config.eval_steps,
+        save_strategy=config.save_strategy,
+        save_steps=config.save_steps,
+        save_total_limit=config.save_total_limit,
+        warmup_ratio=config.warmup_ratio,
+        weight_decay=config.weight_decay,
+        lr_scheduler_type=config.lr_scheduler_type,
+        optim="paged_adamw_8bit",
+        report_to="none",
+        remove_unused_columns=False,
+        group_by_length=False,
+        load_best_model_at_end=False,
+    )
+
+    data_collator = CausalLMCollator(tokenizer=tokenizer)
+
+    trainer = Trainer(
+        model=model,
+        args=training_args,
+        train_dataset=train_dataset,
+        eval_dataset=eval_dataset,
+        data_collator=data_collator,
+    )
+
+    train_result = trainer.train()
+
+    trainer.save_model(str(output_path / "final_adapter"))
+    tokenizer.save_pretrained(str(output_path / "final_adapter"))
+
+    eval_metrics = trainer.evaluate()
+
+    return {
+        "train_metrics": train_result.metrics,
+        "eval_metrics": eval_metrics,
+        "output_dir": str(output_path / "final_adapter"),
+        "global_step": trainer.state.global_step,
     }
