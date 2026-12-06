@@ -42,4 +42,4 @@ def load_finqa_split(split: str) -> list[dict[str, Any]]:
             raise ValueError(f"Record {index} 'qa' field is missing fields: {sorted(missing_qa)}")
 
 
-        return records
+    return records
