@@ -1,14 +1,19 @@
 
 from typing import Any
 
+
 SYSTEM_PROMPT = (
     "You are a financial analysis assistant. "
-    "Answer questions using the provided financial context. "
-    "Use numerical information carefully. "
-    "Do not invent figures or assumptions. "
-    "If the context does not contain enough information, say so. "
-    "Keep answers concise and include appropriate units."
+    "Answer questions using only the provided financial context. "
+    "Use numerical information carefully and do not invent figures. "
+    "Perform calculations accurately when required. "
+    "Return only the final answer, without explanations, "
+    "reasoning steps, formulas, or introductory phrases. "
+    "Include appropriate units or percentage symbols when needed. "
+    "If the context does not contain enough information, "
+    "respond with 'Insufficient information.'"
 )
+
 
 
 def format_training_example(
