@@ -2,6 +2,8 @@
 from pathlib import Path
 from typing import Any
 
+import math
+
 from transformers import PreTrainedTokenizerBase
 
 from domaintune.training.config import TrainingConfig
@@ -136,6 +138,21 @@ def train_model(
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
 
+    steps_per_epoch = math.ceil(
+    math.ceil(
+        len(train_dataset) / config.per_device_train_batch_size
+    ) / config.gradient_accumulation_steps
+    )
+
+    total_training_steps = steps_per_epoch * config.num_epochs
+
+    warmup_steps = math.ceil(
+        total_training_steps * config.warmup_ratio
+    )
+
+    print(f"Total training steps: {total_training_steps}")
+    print(f"Warmup steps: {warmup_steps}")
+
     training_args = TrainingArguments(
         output_dir=str(output_path),
         num_train_epochs=config.num_epochs,
@@ -152,7 +169,8 @@ def train_model(
         save_strategy=config.save_strategy,
         save_steps=config.save_steps,
         save_total_limit=config.save_total_limit,
-        warmup_ratio=config.warmup_ratio,
+        warmup_steps=warmup_steps,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
         weight_decay=config.weight_decay,
         lr_scheduler_type=config.lr_scheduler_type,
         optim="paged_adamw_8bit",
