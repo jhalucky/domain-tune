@@ -124,7 +124,7 @@ def train_model(
 
     if not all("lora_" in name for name in trainable_parameters):
         raise ValueError(
-        "Expected only LoRA adapter parameters to be trainable."
+            "Expected only LoRA adapter parameters to be trainable."
         )
 
     # Heavy dependencies are imported only when training starts.
@@ -139,9 +139,11 @@ def train_model(
     output_path.mkdir(parents=True, exist_ok=True)
 
     steps_per_epoch = math.ceil(
-    math.ceil(
-        len(train_dataset) / config.per_device_train_batch_size
-    ) / config.gradient_accumulation_steps
+        len(train_dataset)
+        / (
+            config.per_device_train_batch_size
+            * config.gradient_accumulation_steps
+        )
     )
 
     total_training_steps = steps_per_epoch * config.num_epochs
@@ -161,6 +163,7 @@ def train_model(
         per_device_eval_batch_size=1,
         gradient_accumulation_steps=config.gradient_accumulation_steps,
         gradient_checkpointing=config.gradient_checkpointing,
+        gradient_checkpointing_kwargs={"use_reentrant": False},
         fp16=config.fp16,
         bf16=config.bf16,
         logging_steps=config.logging_steps,
@@ -170,7 +173,6 @@ def train_model(
         save_steps=config.save_steps,
         save_total_limit=config.save_total_limit,
         warmup_steps=warmup_steps,
-        gradient_checkpointing_kwargs={"use_reentrant": False},
         weight_decay=config.weight_decay,
         lr_scheduler_type=config.lr_scheduler_type,
         optim="paged_adamw_8bit",
