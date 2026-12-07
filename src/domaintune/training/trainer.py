@@ -178,7 +178,6 @@ def train_model(
         optim="paged_adamw_8bit",
         report_to="none",
         remove_unused_columns=False,
-        group_by_length=False,
         load_best_model_at_end=config.load_best_model_at_end,
         metric_for_best_model=config.metric_for_best_model,
         greater_is_better=config.greater_is_better,
