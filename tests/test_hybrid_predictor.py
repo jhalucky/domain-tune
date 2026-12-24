@@ -1,58 +1,136 @@
 
 import pytest
+from unittest.mock import MagicMock, patch
 
 from domaintune.inference.hybrid_predictor import (
-    _validate_extracted_numbers,
+    generate_hybrid_answer,
 )
 
 
-def test_valid_operands_are_found_in_context():
-    context = """
-    Revenue was $3,000 million.
-    Operating expenses were $2,100 million.
-    """
+def test_hybrid_answer_executes_generated_program():
+    model = MagicMock()
+    tokenizer = MagicMock()
 
-    extraction = {
-        "metric": "operating_profit_margin",
-        "revenue": 3000,
-        "operating_expenses": 2100,
-    }
+    with patch(
+        "domaintune.inference.hybrid_predictor._generate_program",
+        return_value="subtract(3000, 2100)",
+    ):
+        result = generate_hybrid_answer(
+            model=model,
+            tokenizer=tokenizer,
+            context="Revenue was 3000 and expenses were 2100.",
+            question="What was operating profit?",
+        )
 
-    _validate_extracted_numbers(extraction, context)
-
-
-def test_unknown_operand_is_rejected():
-    context = "Revenue was $3,000 million."
-
-    extraction = {
-        "metric": "operating_profit",
-        "revenue": 3000,
-        "operating_expenses": 2100,
-    }
-
-    with pytest.raises(ValueError, match="not found in context"):
-        _validate_extracted_numbers(extraction, context)
+    assert result == "Answer: 900"
+    model.eval.assert_called_once()
 
 
-def test_boolean_operand_is_rejected():
-    context = "Revenue was $3,000 million."
+def test_hybrid_answer_executes_percentage_calculation():
+    model = MagicMock()
+    tokenizer = MagicMock()
 
-    extraction = {
-        "metric": "operating_profit",
-        "revenue": True,
-    }
+    program = "subtract(3000, 2100), divide(#0, 3000)"
 
-    with pytest.raises(ValueError, match="Invalid numeric operand"):
-        _validate_extracted_numbers(extraction, context)
+    with patch(
+        "domaintune.inference.hybrid_predictor._generate_program",
+        return_value=program,
+    ):
+        result = generate_hybrid_answer(
+            model=model,
+            tokenizer=tokenizer,
+            context="Revenue was 3000 and expenses were 2100.",
+            question="What was the operating profit margin?",
+        )
+
+    assert result == "Answer: 0.3"
 
 
-def test_string_operand_is_rejected():
-    context = "Revenue was $3,000 million."
+def test_hybrid_answer_executes_table_operation():
+    model = MagicMock()
+    tokenizer = MagicMock()
 
-    extraction = {
-        "metric": "operating_profit",
-        "revenue": "3000",
-    }
+    table = [
+        ["Revenue", "100", "200", "300"],
+        ["Expenses", "50", "100", "150"],
+    ]
 
-    with pytest.raises(ValueError, match="Invalid numeric operand"):
-        _validate_extracted_numbers(extraction, context)
+    with patch(
+        "domaintune.inference.hybrid_predictor._generate_program",
+        return_value="table_average(Revenue, none)",
+    ):
+        result = generate_hybrid_answer(
+            model=model,
+            tokenizer=tokenizer,
+            context="Revenue and expenses are provided in the table.",
+            question="What is the average revenue?",
+            table=table,
+        )
+
+    assert result == "Answer: 200"
+
+
+def test_unsupported_program_returns_insufficient_information():
+    model = MagicMock()
+    tokenizer = MagicMock()
+
+    with patch(
+        "domaintune.inference.hybrid_predictor._generate_program",
+        return_value="unsupported",
+    ):
+        result = generate_hybrid_answer(
+            model=model,
+            tokenizer=tokenizer,
+            context="No relevant financial data.",
+            question="What is the company's future revenue?",
+        )
+
+    assert result == "Insufficient information."
+
+
+def test_empty_context_is_rejected():
+    with pytest.raises(ValueError, match="context cannot be empty"):
+        generate_hybrid_answer(
+            model=MagicMock(),
+            tokenizer=MagicMock(),
+            context="",
+            question="Calculate profit.",
+        )
+
+
+def test_empty_question_is_rejected():
+    with pytest.raises(ValueError, match="Question cannot be empty"):
+        generate_hybrid_answer(
+            model=MagicMock(),
+            tokenizer=MagicMock(),
+            context="Revenue is 3000.",
+            question="",
+        )
+
+
+def test_invalid_table_is_rejected():
+    with pytest.raises(ValueError, match="Table must be a non-empty list"):
+        generate_hybrid_answer(
+            model=MagicMock(),
+            tokenizer=MagicMock(),
+            context="Revenue is 3000.",
+            question="Calculate revenue.",
+            table=[],
+        )
+
+
+def test_invalid_generated_program_is_rejected():
+    model = MagicMock()
+    tokenizer = MagicMock()
+
+    with patch(
+        "domaintune.inference.hybrid_predictor._generate_program",
+        return_value="execute_python(__import__('os'))",
+    ):
+        with pytest.raises(ValueError):
+            generate_hybrid_answer(
+                model=model,
+                tokenizer=tokenizer,
+                context="Financial data.",
+                question="Calculate something.",
+            )
