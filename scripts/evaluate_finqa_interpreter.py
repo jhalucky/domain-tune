@@ -24,6 +24,10 @@ def main():
 
     failures = Counter()
     examples = []
+    failure_examples = {
+        "execution_error": [],
+        "unsupported_operation": [],
+    }
 
     for record in records:
         qa = record.get("qa", {})
@@ -70,17 +74,33 @@ def main():
                     "predicted": predicted,
                 })
 
-        except NotImplementedError:
+        except NotImplementedError as exc:
             failures["unsupported_operation"] += 1
+            if len(failure_examples["unsupported_operation"]) < 10:
+                failure_examples["unsupported_operation"].append(
+                    (program, str(exc))
+                )
 
-        except ZeroDivisionError:
+        except ZeroDivisionError as exc:
             failures["division_by_zero"] += 1
+            if len(failure_examples["execution_error"]) < 10:
+                failure_examples["execution_error"].append(
+                    (program, str(exc))
+                )
 
-        except (ValueError, TypeError, OverflowError):
+        except (ValueError, TypeError, OverflowError) as exc:
             failures["execution_error"] += 1
+            if len(failure_examples["execution_error"]) < 10:
+                failure_examples["execution_error"].append(
+                    (program, str(exc))
+                )
 
         except Exception as exc:
             failures[f"unexpected_{type(exc).__name__}"] += 1
+            if len(failure_examples["execution_error"]) < 10:
+                failure_examples["execution_error"].append(
+                    (program, repr(exc))
+                )
 
     evaluable = total - missing_program - missing_expected
 
@@ -115,6 +135,16 @@ def main():
         print("Program:  ", example["program"])
         print("Expected: ", example["expected"])
         print("Predicted:", example["predicted"])
+
+    print("\nFailure examples:")
+
+    for category, items in failure_examples.items():
+        print(f"\n--- {category} ---")
+
+        for program, error in items:
+            print("Program:", program)
+            print("Error:  ", error)
+            print()
 
     print("\n==================================================")
 
