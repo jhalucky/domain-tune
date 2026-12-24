@@ -1,5 +1,5 @@
 
-"""Hybrid financial inference using an LLM and Python calculations."""
+"""Hybrid financial inference using an LLM and the FinQA interpreter."""
 
 import json
 import re
@@ -7,61 +7,73 @@ from typing import Any
 
 import torch
 
-from domaintune.tools.financial_calculator import (
-    operating_profit,
-    operating_profit_margin,
-    percentage_change,
-)
+from domaintune.tools.finqa_interpreter import execute_program
 
 
-EXTRACTION_PROMPT = """
-You are a financial information extraction component.
+PROGRAM_EXTRACTION_PROMPT = """
+You are a financial reasoning program generator.
 
-Read the financial context and question.
+Your task is to translate a financial question into a FinQA program.
 
-Identify which supported calculation is requested:
-- operating_profit
-- operating_profit_margin
-- percentage_change
-
-Return ONLY valid JSON.
-
-For operating_profit and operating_profit_margin:
-{
-    "metric": "operating_profit",
-    "revenue": 3000,
-    "operating_expenses": 2100
-}
-
-For percentage_change:
-{
-    "metric": "percentage_change",
-    "old_value": 1500,
-    "new_value": 1800
-}
+Supported operations:
+- add(a, b)
+- subtract(a, b)
+- multiply(a, b)
+- divide(a, b)
+- greater(a, b)
+- exp(a, b)
+- table_sum(row_label, none)
+- table_average(row_label, none)
+- table_max(row_label, none)
+- table_min(row_label, none)
 
 Rules:
-- Extract numbers from the supplied context only.
-- Do not calculate the answer.
-- Do not invent or assume values.
-- If the requested calculation or its operands cannot
-  be identified, return {"metric": "unsupported"}.
-- Do not include Markdown or explanations.
+1. Use only information available in the supplied financial context.
+2. Use exact numerical operands from the context or supplied table.
+3. Use table operations when the question asks for a sum,
+   average, minimum, or maximum across a table row.
+4. Use #0, #1, etc. to reference previous operation results.
+5. Use const_100 for multiplication by 100.
+6. Use const_m1 for negative one.
+7. Do not calculate the final answer yourself.
+8. Do not invent values or table row labels.
+9. Return one valid sequential FinQA program.
+10. If the question cannot be answered from the supplied information,
+    return {"program": "unsupported"}.
+
+Return ONLY valid JSON in this format:
+
+{"program": "subtract(3000, 2100)"}
 """
 
 
-def _generate_extraction(
+def _generate_program(
     model: Any,
     tokenizer: Any,
     context: str,
     question: str,
-) -> dict:
+    table: list[list] | None = None,
+) -> str:
+    """Ask the fine-tuned model to generate a FinQA program."""
+
+    table_text = ""
+
+    if table is not None:
+        table_text = (
+            "\n\nStructured Financial Table:\n"
+            + json.dumps(table, ensure_ascii=False)
+        )
+
     messages = [
-        {"role": "system", "content": EXTRACTION_PROMPT},
+        {
+            "role": "system",
+            "content": PROGRAM_EXTRACTION_PROMPT,
+        },
         {
             "role": "user",
             "content": (
-                f"Financial Context:\n{context}\n\n"
+                f"Financial Context:\n{context}"
+                f"{table_text}\n\n"
                 f"Question:\n{question}"
             ),
         },
@@ -80,12 +92,16 @@ def _generate_extraction(
     )
 
     device = model.get_input_embeddings().weight.device
-    inputs = {key: value.to(device) for key, value in inputs.items()}
+
+    inputs = {
+        key: value.to(device)
+        for key, value in inputs.items()
+    }
 
     with torch.inference_mode():
         outputs = model.generate(
             **inputs,
-            max_new_tokens=128,
+            max_new_tokens=192,
             do_sample=False,
             use_cache=True,
             pad_token_id=tokenizer.pad_token_id,
@@ -99,47 +115,32 @@ def _generate_extraction(
         skip_special_tokens=True,
     ).strip()
 
-    # Accept JSON even if the model adds surrounding text.
-    match = re.search(r"\{.*\}", raw, flags=re.DOTALL)
+    match = re.search(
+        r"\{.*\}",
+        raw,
+        flags=re.DOTALL,
+    )
 
     if not match:
         raise ValueError("Model did not return valid JSON.")
 
-    result = json.loads(match.group())
+    try:
+        result = json.loads(match.group())
+    except json.JSONDecodeError as exc:
+        raise ValueError("Model returned malformed JSON.") from exc
 
     if not isinstance(result, dict):
-        raise ValueError("Extraction must be a JSON object.")
+        raise ValueError("Model response must be a JSON object.")
 
-    return result
+    if set(result) != {"program"}:
+        raise ValueError("Model response must contain only 'program'.")
 
+    program = result["program"]
 
-def _validate_extracted_numbers(
-    extraction: dict,
-    context: str,
-) -> None:
-    """Ensure extracted numeric operands occur in the context."""
+    if not isinstance(program, str) or not program.strip():
+        raise ValueError("Generated program must be a non-empty string.")
 
-    context_numbers = {
-        float(value.replace(",", ""))
-        for value in re.findall(
-            r"(?<![\w.])-?\d[\d,]*(?:\.\d+)?",
-            context,
-        )
-    }
-
-    for key, value in extraction.items():
-        if key == "metric":
-            continue
-
-        if isinstance(value, bool) or not isinstance(
-            value, (int, float)
-        ):
-            raise ValueError(f"Invalid numeric operand: {key}")
-
-        if not float(value) in context_numbers:
-            raise ValueError(
-                f"Extracted value for {key} was not found in context."
-            )
+    return program.strip()
 
 
 def generate_hybrid_answer(
@@ -147,8 +148,14 @@ def generate_hybrid_answer(
     tokenizer: Any,
     context: str,
     question: str,
+    table: list[list] | None = None,
 ) -> str:
-    """Generate an answer using LLM extraction and Python arithmetic."""
+    """
+    Generate a FinQA program with the LLM and execute it deterministically.
+
+    The interpreter never evaluates arbitrary Python code. Only supported
+    FinQA operations are accepted.
+    """
 
     if not isinstance(context, str) or not context.strip():
         raise ValueError("Financial context cannot be empty.")
@@ -156,41 +163,28 @@ def generate_hybrid_answer(
     if not isinstance(question, str) or not question.strip():
         raise ValueError("Question cannot be empty.")
 
+    if table is not None and (
+        not isinstance(table, list)
+        or not table
+    ):
+        raise ValueError("Table must be a non-empty list.")
+
     model.eval()
 
-    extraction = _generate_extraction(
-        model,
-        tokenizer,
-        context,
-        question,
+    program = _generate_program(
+        model=model,
+        tokenizer=tokenizer,
+        context=context,
+        question=question,
+        table=table,
     )
 
-    metric = extraction.get("metric")
+    if program.lower() == "unsupported":
+        return "Insufficient information."
 
-    if metric == "unsupported":
-        return "Unsupported calculation."
+    result = execute_program(
+        program,
+        table=table,
+    )
 
-    _validate_extracted_numbers(extraction, context)
-
-    if metric == "operating_profit":
-        result = operating_profit(
-            extraction["revenue"],
-            extraction["operating_expenses"],
-        )
-        return f"Operating profit: {result:g}"
-
-    if metric == "operating_profit_margin":
-        result = operating_profit_margin(
-            extraction["revenue"],
-            extraction["operating_expenses"],
-        )
-        return f"Operating profit margin: {result:.2f}%"
-
-    if metric == "percentage_change":
-        result = percentage_change(
-            extraction["old_value"],
-            extraction["new_value"],
-        )
-        return f"Percentage change: {result:.2f}%"
-
-    return "Unsupported calculation."
+    return f"Answer: {result:g}"
