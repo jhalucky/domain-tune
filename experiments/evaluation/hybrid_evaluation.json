@@ -1,0 +1,211 @@
+{
+  "total": 20,
+  "successful": 1,
+  "failed": 19,
+  "invalid_predictions": 0,
+  "correct": 1,
+  "accuracy": 1.0,
+  "average_latency_seconds": 3.653885956002341,
+  "results": [
+    {
+      "id": "ETR/2016/page_23.pdf-2",
+      "status": "success",
+      "expected": 94.0,
+      "predicted_text": "94",
+      "predicted_numeric": 94.0,
+      "correct": true,
+      "latency_seconds": 3.654,
+      "error": null
+    },
+    {
+      "id": "INTC/2015/page_41.pdf-4",
+      "status": "failed",
+      "expected": 0.14464,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "ADI/2011/page_61.pdf-2",
+      "status": "failed",
+      "expected": 0.09864,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "FIS/2010/page_70.pdf-2",
+      "status": "failed",
+      "expected": 0.02899,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "SYY/2006/page_71.pdf-1",
+      "status": "failed",
+      "expected": 0.06757,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "AES/2010/page_227.pdf-3",
+      "status": "failed",
+      "expected": 0.10039,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "GS/2015/page_188.pdf-2",
+      "status": "failed",
+      "expected": 0.11689,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "MO/2016/page_19.pdf-1",
+      "status": "failed",
+      "expected": "yes",
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "could not convert string to float: 'yes'"
+    },
+    {
+      "id": "CMCSA/2015/page_112.pdf-2",
+      "status": "failed",
+      "expected": -35.0,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "STT/2007/page_111.pdf-3",
+      "status": "failed",
+      "expected": -0.04365,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "UAA/2016/page_42.pdf-2",
+      "status": "failed",
+      "expected": 0.22429,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "GIS/2018/page_110.pdf-2",
+      "status": "failed",
+      "expected": 0.24566,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "JKHY/2019/page_18.pdf-3",
+      "status": "failed",
+      "expected": "no",
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "could not convert string to float: 'no'"
+    },
+    {
+      "id": "AWK/2014/page_121.pdf-2",
+      "status": "failed",
+      "expected": 0.01714,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "MRO/2011/page_108.pdf-1",
+      "status": "failed",
+      "expected": 3297.66667,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "RCL/2012/page_75.pdf-1",
+      "status": "failed",
+      "expected": 65.0,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "ETR/2017/page_372.pdf-1",
+      "status": "failed",
+      "expected": 705.25,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "ADBE/2008/page_89.pdf-3",
+      "status": "failed",
+      "expected": 0.10964,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "JPM/2010/page_273.pdf-2",
+      "status": "failed",
+      "expected": 68.9,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    },
+    {
+      "id": "PNC/2012/page_68.pdf-2",
+      "status": "failed",
+      "expected": -0.08422,
+      "predicted_text": null,
+      "predicted_numeric": null,
+      "correct": false,
+      "latency_seconds": null,
+      "error": "No prediction found in API response: event: error\ndata: null\n\n"
+    }
+  ]
+}
