@@ -87,3 +87,9 @@ def test_constant_in_multi_step_program():
     expected = (1.0814 ** 0.2) - 1
     assert execute_program(program) == pytest.approx(expected)
 
+
+def test_negative_constant():
+    assert execute_program(
+        "multiply(4.9, const_m1)"
+    ) == pytest.approx(-4.9)
+

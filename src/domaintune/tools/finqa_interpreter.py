@@ -35,7 +35,11 @@ def _resolve_operand(token: str, results: list[float]) -> float:
     if token.startswith("const_"):
         constant = token.removeprefix("const_")
 
-        try:
+        # FinQA uses m to represent a negative constant.
+        if constant.startswith("m"):
+            constant = "-" + constant[1:]
+
+        try:    
             value = float(constant)
         except ValueError as exc:
             raise ValueError(f"Invalid constant: {token}") from exc
