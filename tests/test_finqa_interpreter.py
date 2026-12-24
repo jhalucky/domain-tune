@@ -55,3 +55,35 @@ def test_unsupported_table_operation():
 def test_empty_program():
     with pytest.raises(ValueError):
         execute_program("")
+
+
+def test_numeric_constants():
+    assert execute_program("divide(455, const_7)") == pytest.approx(455 / 7)
+
+
+def test_large_constant():
+    assert execute_program(
+        "multiply(766801, const_1000000)"
+    ) == pytest.approx(766801 * 1000000)
+
+
+def test_percentage_operand():
+    assert execute_program("divide(242, 9%)") == pytest.approx(242 / 0.09)
+
+
+def test_decimal_percentage_operand():
+    assert execute_program("multiply(100, 8.75%)") == pytest.approx(8.75)
+
+
+def test_constant_in_multi_step_program():
+    program = (
+        "subtract(208.14, 100), "
+        "divide(#0, 100), "
+        "divide(const_1, const_5), "
+        "exp(#1, #2), "
+        "subtract(#3, const_1)"
+    )
+
+    expected = (1.0814 ** 0.2) - 1
+    assert execute_program(program) == pytest.approx(expected)
+
