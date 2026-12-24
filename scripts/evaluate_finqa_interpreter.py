@@ -54,7 +54,10 @@ def main():
             continue
 
         try:
-            predicted = execute_program(program)
+            predicted = execute_program(
+                program,
+                table=record.get("table")
+            )
             executed += 1
 
             is_correct = math.isclose(
