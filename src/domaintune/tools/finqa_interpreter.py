@@ -13,27 +13,52 @@ CONSTANTS = {
 }
 
 
+
 def _resolve_operand(token: str, results: list[float]) -> float:
     token = token.strip()
 
+    # Intermediate result references: #0, #1, etc.
     if token.startswith("#"):
-        index = int(token[1:])
-        if index < 0 or index >= len(results):
+        reference = token[1:]
+
+        if not reference.isdigit():
             raise ValueError(f"Invalid intermediate reference: {token}")
+
+        index = int(reference)
+
+        if index >= len(results):
+            raise ValueError(f"Invalid intermediate reference: {token}")
+
         return results[index]
 
-    if token in CONSTANTS:
-        return CONSTANTS[token]
+    # FinQA constants: const_1, const_100, const_1000000, etc.
+    if token.startswith("const_"):
+        constant = token.removeprefix("const_")
 
-    try:
-        value = float(token)
-    except ValueError as exc:
-        raise ValueError(f"Invalid operand: {token}") from exc
+        try:
+            value = float(constant)
+        except ValueError as exc:
+            raise ValueError(f"Invalid constant: {token}") from exc
+
+    # Percentage literals: 9%, 8.75%, etc.
+    elif token.endswith("%"):
+        try:
+            value = float(token[:-1]) / 100
+        except ValueError as exc:
+            raise ValueError(f"Invalid percentage: {token}") from exc
+
+    # Ordinary numeric operands.
+    else:
+        try:
+            value = float(token)
+        except ValueError as exc:
+            raise ValueError(f"Invalid operand: {token}") from exc
 
     if not math.isfinite(value):
         raise ValueError(f"Non-finite operand: {token}")
 
     return value
+
 
 
 def _split_arguments(text: str) -> list[str]:
