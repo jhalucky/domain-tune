@@ -1,0 +1,124 @@
+
+"""Safe interpreter for FinQA arithmetic programs."""
+
+import math
+import re
+
+
+CONSTANTS = {
+    "const_100": 100.0,
+    "const_1000": 1000.0,
+    "const_1": 1.0,
+    "const_2": 2.0,
+}
+
+
+def _resolve_operand(token: str, results: list[float]) -> float:
+    token = token.strip()
+
+    if token.startswith("#"):
+        index = int(token[1:])
+        if index < 0 or index >= len(results):
+            raise ValueError(f"Invalid intermediate reference: {token}")
+        return results[index]
+
+    if token in CONSTANTS:
+        return CONSTANTS[token]
+
+    try:
+        value = float(token)
+    except ValueError as exc:
+        raise ValueError(f"Invalid operand: {token}") from exc
+
+    if not math.isfinite(value):
+        raise ValueError(f"Non-finite operand: {token}")
+
+    return value
+
+
+def _split_arguments(text: str) -> list[str]:
+    """Split arguments while respecting nested parentheses."""
+    arguments = []
+    depth = 0
+    start = 0
+
+    for index, char in enumerate(text):
+        if char == "(":
+            depth += 1
+        elif char == ")":
+            depth -= 1
+            if depth < 0:
+                raise ValueError("Unbalanced parentheses.")
+        elif char == "," and depth == 0:
+            arguments.append(text[start:index].strip())
+            start = index + 1
+
+    if depth != 0:
+        raise ValueError("Unbalanced parentheses.")
+
+    arguments.append(text[start:].strip())
+    return arguments
+
+
+def _execute_operation(name: str, args: list[float]):
+    if name == "add" and len(args) == 2:
+        return args[0] + args[1]
+
+    if name == "subtract" and len(args) == 2:
+        return args[0] - args[1]
+
+    if name == "multiply" and len(args) == 2:
+        return args[0] * args[1]
+
+    if name == "divide" and len(args) == 2:
+        if args[1] == 0:
+            raise ZeroDivisionError("Division by zero.")
+        return args[0] / args[1]
+
+    if name == "greater" and len(args) == 2:
+        return float(args[0] > args[1])
+
+    if name == "exp" and len(args) == 2:
+        return math.pow(args[0], args[1])
+
+    raise ValueError(
+        f"Unsupported operation or invalid argument count: {name}"
+    )
+
+
+def execute_program(program: str) -> float:
+    """Execute a sequential FinQA arithmetic program."""
+
+    if not isinstance(program, str) or not program.strip():
+        raise ValueError("Program must be a non-empty string.")
+
+    results = []
+    operations = _split_arguments(program)
+
+    for operation in operations:
+        match = re.fullmatch(
+            r"([a-zA-Z_][a-zA-Z0-9_]*)\((.*)\)",
+            operation.strip(),
+        )
+
+        if not match:
+            raise ValueError(f"Invalid operation syntax: {operation}")
+
+        name, argument_text = match.groups()
+
+        if name.startswith("table_"):
+            raise NotImplementedError(
+                f"Table operation not implemented: {name}"
+            )
+
+        tokens = _split_arguments(argument_text)
+        args = [_resolve_operand(token, results) for token in tokens]
+
+        result = _execute_operation(name, args)
+
+        if not math.isfinite(result):
+            raise ValueError("Operation produced a non-finite result.")
+
+        results.append(result)
+
+    return results[-1]
