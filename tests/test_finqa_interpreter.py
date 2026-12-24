@@ -47,8 +47,8 @@ def test_invalid_reference():
         execute_program("subtract(#0, 10)")
 
 
-def test_unsupported_table_operation():
-    with pytest.raises(NotImplementedError):
+def test_table_operation_requires_table():
+    with pytest.raises(ValueError, match="Table required"):
         execute_program("table_sum(1, 2)")
 
 
@@ -93,3 +93,49 @@ def test_negative_constant():
         "multiply(4.9, const_m1)"
     ) == pytest.approx(-4.9)
 
+def test_table_average_integration():
+    table = [
+        ["", "2016", "2015", "2014"],
+        ["operating income", "895.2", "808.4", "762.6"],
+    ]
+
+    result = execute_program(
+        "table_average(operating income, none)",
+        table=table,
+    )
+
+    assert result == pytest.approx(822.06667, abs=1e-4)
+
+
+def test_table_sum_integration():
+    table = [
+        ["", "2011", "2010", "2009"],
+        ["development costs", "1899", "2546", "2786"],
+    ]
+
+    result = execute_program(
+        "table_sum(development costs, none)",
+        table=table,
+    )
+
+    assert result == pytest.approx(7231)
+
+
+def test_table_operation_without_table():
+    with pytest.raises(ValueError):
+        execute_program(
+            "table_sum(development costs, none)"
+        )
+
+
+def test_table_operation_in_multi_step_program():
+    table = [
+        ["", "2008", "2009"],
+        ["total", "100", "200"],
+    ]
+
+    program = "table_sum(total, none), divide(100, #0)"
+
+    result = execute_program(program, table=table)
+
+    assert result == pytest.approx(1 / 3)

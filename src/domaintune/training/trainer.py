@@ -129,8 +129,8 @@ def train_model(
 
     # Heavy dependencies are imported only when training starts.
     from transformers import (
-        Trainer,
-        TrainingArguments,
+        Trainer as HFTrainer,
+        TrainingArguments as HFTrainingArguments,
     )
 
     from domaintune.training.collator import CausalLMCollator
@@ -155,7 +155,7 @@ def train_model(
     print(f"Total training steps: {total_training_steps}")
     print(f"Warmup steps: {warmup_steps}")
 
-    training_args = TrainingArguments(
+    training_args = HFTrainingArguments(
         output_dir=str(output_path),
         num_train_epochs=config.num_epochs,
         learning_rate=config.learning_rate,
@@ -185,7 +185,7 @@ def train_model(
 
     data_collator = CausalLMCollator(tokenizer=tokenizer)
 
-    trainer = Trainer(
+    trainer = HFTrainer(
         model=model,
         args=training_args,
         train_dataset=train_dataset,

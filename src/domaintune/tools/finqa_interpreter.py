@@ -3,6 +3,7 @@
 
 import math
 import re
+from domaintune.tools.table_operations import execute_table_operation
 
 
 CONSTANTS = {
@@ -115,8 +116,12 @@ def _execute_operation(name: str, args: list[float]):
     )
 
 
-def execute_program(program: str) -> float:
-    """Execute a sequential FinQA arithmetic program."""
+
+def execute_program(
+    program: str,
+    table: list[list] | None = None,
+) -> float:
+    """Execute a sequential FinQA program with optional table operations."""
 
     if not isinstance(program, str) or not program.strip():
         raise ValueError("Program must be a non-empty string.")
@@ -134,20 +139,41 @@ def execute_program(program: str) -> float:
             raise ValueError(f"Invalid operation syntax: {operation}")
 
         name, argument_text = match.groups()
+        tokens = _split_arguments(argument_text)
 
+        # Handle table operations.
         if name.startswith("table_"):
-            raise NotImplementedError(
-                f"Table operation not implemented: {name}"
+            if table is None:
+                raise ValueError(
+                    f"Table required for operation: {name}"
+                )
+
+            if len(tokens) != 2 or tokens[1].strip().lower() != "none":
+                raise ValueError(
+                    f"Unsupported table arguments: {argument_text}"
+                )
+
+            result = execute_table_operation(
+                operation=name,
+                label=tokens[0],
+                table=table,
             )
 
-        tokens = _split_arguments(argument_text)
-        args = [_resolve_operand(token, results) for token in tokens]
+        # Handle arithmetic and comparison operations.
+        else:
+            args = [
+                _resolve_operand(token, results)
+                for token in tokens
+            ]
 
-        result = _execute_operation(name, args)
+            result = _execute_operation(name, args)
 
         if not math.isfinite(result):
             raise ValueError("Operation produced a non-finite result.")
 
         results.append(result)
+
+    if not results:
+        raise ValueError("Program produced no results.")
 
     return results[-1]

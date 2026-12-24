@@ -106,11 +106,15 @@ from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 
+
+
 def test_train_model_runs_and_saves_adapter(
     valid_model, config, dataset, tmp_path
 ):
+    from types import SimpleNamespace
+    from unittest.mock import MagicMock, patch
+
     tokenizer = MagicMock()
-    tokenizer.save_pretrained = MagicMock()
 
     train_result = SimpleNamespace(
         metrics={"train_loss": 0.85}
@@ -123,12 +127,21 @@ def test_train_model_runs_and_saves_adapter(
     }
     trainer_instance.state.global_step = 10
 
+    mock_training_args = MagicMock()
+    mock_training_args.seed = 42
+
     with (
         patch(
-            "transformers.Trainer",
+            "transformers.trainer.Trainer",
             return_value=trainer_instance,
         ) as trainer_class,
-        patch("transformers.TrainingArguments") as args_class,
+        patch(
+            "transformers.training_args.TrainingArguments",
+            return_value=mock_training_args,
+        ) as args_class,
+        patch(
+            "domaintune.training.collator.CausalLMCollator",
+        ) as collator_class,
     ):
         from domaintune.training.trainer import train_model
 
@@ -141,19 +154,23 @@ def test_train_model_runs_and_saves_adapter(
             output_dir=tmp_path,
         )
 
-    assert result["train_metrics"]["train_loss"] == 0.85
-    assert result["eval_metrics"]["eval_loss"] == 0.72
-    assert result["global_step"] == 10
-
-    expected_adapter_path = str(tmp_path / "final_adapter")
-
-    trainer_instance.save_model.assert_called_once_with(
-        expected_adapter_path
-    )
-    tokenizer.save_pretrained.assert_called_once_with(
-        expected_adapter_path
-    )
-
     trainer_class.assert_called_once()
     args_class.assert_called_once()
+    collator_class.assert_called_once_with(tokenizer=tokenizer)
 
+    trainer_instance.train.assert_called_once_with(
+        resume_from_checkpoint=None
+    )
+    trainer_instance.save_model.assert_called_once_with(
+        str(tmp_path / "final_adapter")
+    )
+    trainer_instance.evaluate.assert_called_once()
+
+    tokenizer.save_pretrained.assert_called_once_with(
+        str(tmp_path / "final_adapter")
+    )
+
+    assert result["train_metrics"] == {"train_loss": 0.85}
+    assert result["eval_metrics"] == {"eval_loss": 0.72}
+    assert result["global_step"] == 10
+    assert result["output_dir"] == str(tmp_path / "final_adapter")
