@@ -52,7 +52,7 @@ METRIC_ALIASES = {
 }
 
 NUMBER = (
-    r"\(?\s*[-+]?"
+    r"\(?\s*[$₹£€]?\s*[-+]?"
     r"(?:\d{1,3}(?:,\d{3})+|\d+)"
     r"(?:\.\d+)?\s*\)?"
     r"%?"
@@ -73,10 +73,13 @@ ALIASES = sorted(
 )
 
 
-def _parse_value(raw_value: str) -> float:
-    """Parse a financial number, including negatives and percentages."""
 
-    text = raw_value.strip().replace(",", "")
+def _parse_value(raw_value: str) -> float:
+    """Parse financial numbers, currencies, negatives and percentages."""
+
+    text = raw_value.strip()
+    text = re.sub(r"[$₹£€]", "", text)
+    text = text.replace(",", "").strip()
 
     is_negative = (
         text.startswith("(")
@@ -99,6 +102,7 @@ def _parse_value(raw_value: str) -> float:
         value /= 100
 
     return value
+
 
 
 def extract_financial_facts(
