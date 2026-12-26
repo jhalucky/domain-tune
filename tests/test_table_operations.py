@@ -76,3 +76,24 @@ def test_ambiguous_row():
 
     with pytest.raises(ValueError):
         get_table_row(table, "total")
+
+
+import pytest
+
+from domaintune.tools.table_operations import parse_table_number
+
+
+@pytest.mark.parametrize(
+    "cell, expected",
+    [
+        ("1,234", 1234.0),
+        ("($2,500)", -2500.0),
+        ("(1,234)", -1234.0),
+        ("15.5%", 0.155),
+        ("(15.5%)", -0.155),
+        ("-500", -500.0),
+        ("$3,000", 3000.0),
+    ],
+)
+def test_parse_financial_table_numbers(cell, expected):
+    assert parse_table_number(cell) == pytest.approx(expected)
