@@ -8,6 +8,7 @@ from typing import Any
 import torch
 
 from domaintune.tools.finqa_interpreter import execute_program
+from domaintune.inference.reasoning_validator import validate_program
 
 
 PROGRAM_EXTRACTION_PROMPT = """
@@ -143,6 +144,7 @@ def _generate_program(
     return program.strip()
 
 
+
 def generate_hybrid_answer(
     model: Any,
     tokenizer: Any,
@@ -151,10 +153,7 @@ def generate_hybrid_answer(
     table: list[list] | None = None,
 ) -> str:
     """
-    Generate a FinQA program with the LLM and execute it deterministically.
-
-    The interpreter never evaluates arbitrary Python code. Only supported
-    FinQA operations are accepted.
+    Generate a FinQA program, validate it, and execute it safely.
     """
 
     if not isinstance(context, str) or not context.strip():
@@ -181,6 +180,18 @@ def generate_hybrid_answer(
 
     if program.lower() == "unsupported":
         return "Insufficient information."
+
+    validation_errors = validate_program(
+        program=program,
+        context=context,
+        table=table,
+    )
+
+    if validation_errors:
+        raise ValueError(
+            "Generated program failed validation: "
+            + "; ".join(validation_errors)
+        )
 
     result = execute_program(
         program,
