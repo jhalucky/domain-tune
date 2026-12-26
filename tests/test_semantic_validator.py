@@ -101,3 +101,13 @@ def test_unknown_metric_is_not_rejected():
     )
 
     assert errors == []
+
+def test_valid_revenue_growth_percentage():
+    errors = validate_semantic_structure(
+        "What was the revenue growth percentage?",
+        "subtract(4000, 3000), "
+        "divide(#0, 3000), "
+        "multiply(#1, const_100)",
+    )
+
+    assert errors == []
