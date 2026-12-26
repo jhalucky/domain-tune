@@ -15,7 +15,6 @@ def normalize_label(value: str) -> str:
     return " ".join(str(value).lower().split())
 
 
-
 def parse_table_number(cell: str) -> float:
     """Parse financial table values, including accounting negatives."""
 
