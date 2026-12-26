@@ -1,0 +1,12 @@
+
+========== DOMAINTUNE RETRY ==========
+Existing records: 626
+Successful records preserved: 383
+Failed records to retry: 243
+======================================
+
+[1/243] CORRECT | ID: GIS/2018/page_110.pdf-3 | Prediction: 20.7% | Error: None
+[2/243] INCORRECT | ID: GPN/2013/page_87.pdf-1 | Prediction: 25.04 | Error: None
+[3/243] INCORRECT | ID: GPN/2013/page_92.pdf-2 | Prediction: -18% | Error: None
+[4/243] INCORRECT | ID: ETR/2017/page_143.pdf-2 | Prediction: 12.1% | Error: None
+[5/243] INCORRECT | ID: DISH/2011/page_122.pdf-3 | Prediction: 1.25 | Error: None
