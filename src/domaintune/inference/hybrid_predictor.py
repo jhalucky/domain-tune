@@ -9,6 +9,11 @@ import torch
 
 from domaintune.tools.finqa_interpreter import execute_program
 from domaintune.inference.reasoning_validator import validate_program
+from domaintune.inference.semantic_validator import (
+    validate_semantic_structure,
+)
+
+
 
 
 PROGRAM_EXTRACTION_PROMPT = """
@@ -191,6 +196,17 @@ def generate_hybrid_answer(
         raise ValueError(
             "Generated program failed validation: "
             + "; ".join(validation_errors)
+        )
+
+    semantic_errors = validate_semantic_structure(
+    question=question,
+    program=program,
+)
+
+    if semantic_errors:
+        raise ValueError(
+            "Generated program failed semantic validation: "
+            + "; ".join(semantic_errors)
         )
 
     result = execute_program(

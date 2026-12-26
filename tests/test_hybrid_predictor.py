@@ -134,3 +134,45 @@ def test_invalid_generated_program_is_rejected():
                 context="Financial data.",
                 question="Calculate something.",
             )
+
+
+def test_hybrid_rejects_semantically_incorrect_margin():
+    model = MagicMock()
+    tokenizer = MagicMock()
+
+    with patch(
+        "domaintune.inference.hybrid_predictor._generate_program",
+        return_value="divide(2100, 3000)",
+    ):
+        with pytest.raises(
+            ValueError,
+            match="semantic validation",
+        ):
+            generate_hybrid_answer(
+                model=model,
+                tokenizer=tokenizer,
+                context="Revenue was 3000 and expenses were 2100.",
+                question="What is the operating profit margin?",
+            )
+
+
+def test_hybrid_accepts_valid_revenue_growth_percentage():
+    model = MagicMock()
+    tokenizer = MagicMock()
+
+    with patch(
+        "domaintune.inference.hybrid_predictor._generate_program",
+        return_value=(
+            "subtract(4000, 3000), "
+            "divide(#0, 3000), "
+            "multiply(#1, const_100)"
+        ),
+    ):
+        result = generate_hybrid_answer(
+            model=model,
+            tokenizer=tokenizer,
+            context="Revenue increased from 3000 to 4000.",
+            question="What was the revenue growth percentage?",
+        )
+
+    assert result == "Answer: 33.3333"
