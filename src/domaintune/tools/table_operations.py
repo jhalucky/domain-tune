@@ -15,13 +15,26 @@ def normalize_label(value: str) -> str:
     return " ".join(str(value).lower().split())
 
 
+
 def parse_table_number(cell: str) -> float:
-    """Extract the first numeric value from a FinQA table cell."""
+    """Parse financial table values, including accounting negatives."""
 
     if not isinstance(cell, str):
         raise TypeError("Table cell must be a string.")
 
     text = cell.strip().replace(",", "")
+
+    if not text:
+        raise ValueError("Table cell cannot be empty.")
+
+    # Accounting notation: (1234), ($1234), (15.5%)
+    is_negative = (
+        text.startswith("(")
+        and text.endswith(")")
+    )
+
+    if is_negative:
+        text = text[1:-1].strip()
 
     match = NUMBER_PATTERN.search(text)
 
@@ -30,13 +43,17 @@ def parse_table_number(cell: str) -> float:
 
     value = float(match.group())
 
-    if not math.isfinite(value):
-        raise ValueError(f"Non-finite table value: {cell}")
-
     if "%" in text:
         value /= 100
 
+    if is_negative:
+        value = -abs(value)
+
+    if not math.isfinite(value):
+        raise ValueError(f"Non-finite table value: {cell}")
+
     return value
+
 
 
 def get_table_row(table: list[list], label: str) -> list[float]:

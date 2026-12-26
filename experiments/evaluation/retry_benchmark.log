@@ -10,3 +10,266 @@ Failed records to retry: 243
 [3/243] INCORRECT | ID: GPN/2013/page_92.pdf-2 | Prediction: -18% | Error: None
 [4/243] INCORRECT | ID: ETR/2017/page_143.pdf-2 | Prediction: 12.1% | Error: None
 [5/243] INCORRECT | ID: DISH/2011/page_122.pdf-3 | Prediction: 1.25 | Error: None
+[6/243] INCORRECT | ID: HWM/2018/page_96.pdf-1 | Prediction: 258.5 | Error: None
+[7/243] INCORRECT | ID: CE/2009/page_65.pdf-2 | Prediction: -58 | Error: None
+[8/243] INCORRECT | ID: FIS/2012/page_48.pdf-3 | Prediction: 4.2% | Error: None
+[9/243] CORRECT | ID: GS/2013/page_149.pdf-4 | Prediction: 18178 | Error: None
+[10/243] INCORRECT | ID: BLL/2006/page_67.pdf-2 | Prediction: 34.7% | Error: None
+[11/243] INCORRECT | ID: FIS/2016/page_9.pdf-4 | Prediction: 36% | Error: None
+[12/243] INCORRECT | ID: GS/2018/page_69.pdf-2 | Prediction: 2.3 | Error: None
+[13/243] INCORRECT | ID: DVN/2012/page_77.pdf-1 | Prediction: 12.5% | Error: None
+[14/243] CORRECT | ID: ECL/2017/page_94.pdf-2 | Prediction: 10.6% | Error: None
+[15/243] INCORRECT | ID: SNA/2013/page_83.pdf-1 | Prediction: 11.9 | Error: None
+[16/243] INCORRECT | ID: FIS/2006/page_31.pdf-2 | Prediction: 92.5% | Error: None
+[17/243] CORRECT | ID: AMT/2012/page_144.pdf-2 | Prediction: 0.7 | Error: None
+[18/243] CORRECT | ID: GPN/2013/page_92.pdf-3 | Prediction: 19.4% | Error: None
+[19/243] INCORRECT | ID: V/2014/page_126.pdf-1 | Prediction: 598 | Error: None
+[20/243] INCORRECT | ID: SLG/2011/page_91.pdf-2 | Prediction: -30.8% | Error: None
+[21/243] CORRECT | ID: ILMN/2008/page_86.pdf-4 | Prediction: 1.2 | Error: None
+[22/243] INCORRECT | ID: MAS/2012/page_26.pdf-1 | Prediction: 4.17 | Error: None
+[23/243] INCORRECT | ID: UPS/2010/page_52.pdf-4 | Prediction: 70% | Error: None
+[24/243] INCORRECT | ID: AMT/2012/page_118.pdf-1 | Prediction: -10387 | Error: None
+[25/243] INCORRECT | ID: AON/2007/page_188.pdf-1 | Prediction: 32.8% | Error: None
+[26/243] CORRECT | ID: CDW/2015/page_70.pdf-2 | Prediction: -6.3 | Error: None
+[27/243] CORRECT | ID: LMT/2014/page_77.pdf-2 | Prediction: -4.1 | Error: None
+[28/243] INCORRECT | ID: GPN/2008/page_78.pdf-1 | Prediction: 291.5 | Error: None
+[29/243] CORRECT | ID: AON/2007/page_171.pdf-2 | Prediction: 166 | Error: None
+[30/243] CORRECT | ID: HOLX/2009/page_127.pdf-2 | Prediction: 34.1% | Error: None
+[31/243] INCORRECT | ID: PNC/2015/page_93.pdf-2 | Prediction: 74.2% | Error: None
+[32/243] INCORRECT | ID: C/2008/page_65.pdf-1 | Prediction: -6.4% | Error: None
+[33/243] INCORRECT | ID: AMT/2006/page_113.pdf-2 | Prediction: -1584 | Error: None
+[34/243] INCORRECT | ID: DVN/2018/page_35.pdf-2 | Prediction: 910% | Error: None
+[35/243] CORRECT | ID: AWK/2018/page_146.pdf-3 | Prediction: $ 75 | Error: None
+[36/243] INCORRECT | ID: HIG/2011/page_53.pdf-1 | Prediction: 16.4% | Error: None
+[37/243] CORRECT | ID: NWS/2017/page_119.pdf-1 | Prediction: 9.75 | Error: None
+[38/243] CORRECT | ID: MRO/2008/page_45.pdf-4 | Prediction: 7404 | Error: None
+[39/243] INCORRECT | ID: JPM/2014/page_122.pdf-1 | Prediction: 4.5% | Error: None
+[40/243] CORRECT | ID: MO/2016/page_19.pdf-2 | Prediction: yes | Error: None
+[41/243] INCORRECT | ID: TFX/2015/page_89.pdf-2 | Prediction: 3.9% | Error: None
+[42/243] INCORRECT | ID: AMT/2008/page_94.pdf-2 | Prediction: 1837000 | Error: None
+[43/243] CORRECT | ID: AMT/2006/page_104.pdf-3 | Prediction: 81.25% | Error: None
+[44/243] INCORRECT | ID: RSG/2015/page_98.pdf-1 | Prediction: 18.1% | Error: None
+[45/243] INCORRECT | ID: MO/2014/page_62.pdf-2 | Prediction: 17% | Error: None
+[46/243] CORRECT | ID: NCLH/2018/page_64.pdf-2 | Prediction: 33.3% | Error: None
+[47/243] INCORRECT | ID: STT/2006/page_95.pdf-1 | Prediction: 40% | Error: None
+[48/243] CORRECT | ID: PNC/2012/page_174.pdf-3 | Prediction: 448 | Error: None
+[49/243] INCORRECT | ID: MAS/2017/page_27.pdf-3 | Prediction: -20.1% | Error: None
+[50/243] INCORRECT | ID: HOLX/2009/page_127.pdf-1 | Prediction: $ 3671500 | Error: None
+[51/243] CORRECT | ID: AOS/2010/page_18.pdf-1 | Prediction: 55% | Error: None
+[52/243] INCORRECT | ID: GPN/2013/page_87.pdf-2 | Prediction: 14.4 | Error: None
+[53/243] INCORRECT | ID: STT/2011/page_69.pdf-2 | Prediction: 38600 | Error: None
+[54/243] INCORRECT | ID: HUM/2009/page_105.pdf-1 | Prediction: -20.4% | Error: None
+[55/243] INCORRECT | ID: HIG/2004/page_140.pdf-3 | Prediction: -23 | Error: None
+[56/243] INCORRECT | ID: GS/2018/page_69.pdf-1 | Prediction: 15.32 | Error: None
+[57/243] INCORRECT | ID: EL/2008/page_59.pdf-1 | Prediction: 1000 | Error: None
+[58/243] INCORRECT | ID: PNC/2012/page_100.pdf-2 | Prediction: 87 | Error: None
+[59/243] INCORRECT | ID: UAA/2016/page_42.pdf-3 | Prediction: 16.7% | Error: None
+[60/243] INCORRECT | ID: HII/2015/page_88.pdf-1 | Prediction: 3.3% | Error: None
+[61/243] INCORRECT | ID: MRO/2004/page_125.pdf-2 | Prediction: -13.4% | Error: None
+[62/243] INCORRECT | ID: GPN/2013/page_87.pdf-3 | Prediction: 13.6 | Error: None
+[63/243] CORRECT | ID: AWK/2013/page_122.pdf-1 | Prediction: 178189 | Error: None
+[64/243] CORRECT | ID: MRO/2017/page_96.pdf-2 | Prediction: 3.30% | Error: None
+[65/243] CORRECT | ID: AAL/2013/page_172.pdf-1 | Prediction: 15.6% | Error: None
+[66/243] INCORRECT | ID: HII/2015/page_121.pdf-2 | Prediction: 0.9% | Error: None
+[67/243] INCORRECT | ID: DG/2010/page_136.pdf-2 | Prediction: 10% | Error: None
+[68/243] INCORRECT | ID: MRO/2007/page_136.pdf-1 | Prediction: 76 | Error: None
+[69/243] INCORRECT | ID: DXC/2018/page_56.pdf-3 | Prediction: 78.2% | Error: None
+[70/243] CORRECT | ID: GS/2015/page_188.pdf-4 | Prediction: 5.73 | Error: None
+[71/243] INCORRECT | ID: AAL/2016/page_8.pdf-1 | Prediction: 13.1% | Error: None
+[72/243] CORRECT | ID: ETR/2013/page_21.pdf-4 | Prediction: 17.2% | Error: None
+[73/243] INCORRECT | ID: JPM/2018/page_90.pdf-6 | Prediction: 9% | Error: None
+[74/243] INCORRECT | ID: UNP/2011/page_33.pdf-1 | Prediction: 70.1 | Error: None
+[75/243] INCORRECT | ID: AMT/2012/page_118.pdf-4 | Prediction: 1192 | Error: None
+[76/243] INCORRECT | ID: JPM/2008/page_117.pdf-1 | Prediction: 35 | Error: None
+[77/243] INCORRECT | ID: C/2008/page_65.pdf-2 | Prediction: 79.4% | Error: None
+[78/243] INCORRECT | ID: DG/2009/page_77.pdf-1 | Prediction: 5% | Error: None
+[79/243] INCORRECT | ID: DRE/2002/page_15.pdf-1 | Prediction: -40% | Error: None
+[80/243] CORRECT | ID: SNA/2007/page_69.pdf-1 | Prediction: 41.7% | Error: None
+[81/243] INCORRECT | ID: HOLX/2006/page_71.pdf-1 | Prediction: 61000000 | Error: None
+[82/243] INCORRECT | ID: ETR/2011/page_17.pdf-2 | Prediction: 178 | Error: None
+[83/243] CORRECT | ID: CDNS/2015/page_30.pdf-4 | Prediction: 214.36% | Error: None
+[84/243] CORRECT | ID: GS/2017/page_132.pdf-1 | Prediction: 5190 | Error: None
+[85/243] INCORRECT | ID: MO/2014/page_39.pdf-1 | Prediction: 92.5% | Error: None
+[86/243] INCORRECT | ID: UNP/2009/page_35.pdf-2 | Prediction: 76.7 | Error: None
+[87/243] CORRECT | ID: AWK/2018/page_146.pdf-1 | Prediction: 20 | Error: None
+[88/243] INCORRECT | ID: HII/2015/page_121.pdf-1 | Prediction: 10.1% | Error: None
+[89/243] INCORRECT | ID: GS/2018/page_78.pdf-2 | Prediction: 5.8 | Error: None
+[90/243] INCORRECT | ID: IP/2009/page_45.pdf-1 | Prediction: 41% | Error: None
+[91/243] CORRECT | ID: PNC/2012/page_247.pdf-4 | Prediction: 45 | Error: None
+[92/243] INCORRECT | ID: AMT/2016/page_49.pdf-2 | Prediction: 462800000000 | Error: None
+[93/243] INCORRECT | ID: RCL/2012/page_75.pdf-3 | Prediction: 16.3% | Error: None
+[94/243] INCORRECT | ID: GS/2017/page_132.pdf-4 | Prediction: -3779 | Error: None
+[95/243] INCORRECT | ID: ZBH/2009/page_58.pdf-1 | Prediction: 41% | Error: None
+[96/243] CORRECT | ID: AMAT/2018/page_33.pdf-2 | Prediction: 98.27% | Error: None
+[97/243] INCORRECT | ID: BLK/2012/page_145.pdf-2 | Prediction: -8.2% | Error: None
+[98/243] INCORRECT | ID: SNA/2007/page_29.pdf-1 | Prediction: 0.92 | Error: None
+[99/243] INCORRECT | ID: MSI/2008/page_69.pdf-2 | Prediction: 83.3% | Error: None
+[100/243] INCORRECT | ID: STT/2006/page_95.pdf-2 | Prediction: 8% | Error: None
+[101/243] INCORRECT | ID: AMT/2007/page_29.pdf-1 | Prediction: 106400 | Error: None
+[102/243] CORRECT | ID: BLL/2011/page_32.pdf-3 | Prediction: 448.5 | Error: None
+[103/243] CORRECT | ID: MRO/2008/page_45.pdf-3 | Prediction: 58% | Error: None
+[104/243] INCORRECT | ID: MRK/2013/page_3.pdf-1 | Prediction: -6.7% | Error: None
+[105/243] INCORRECT | ID: CE/2013/page_16.pdf-1 | Prediction: 10.5% | Error: None
+[106/243] CORRECT | ID: ETR/2008/page_442.pdf-2 | Prediction: 33.3% | Error: None
+[107/243] INCORRECT | ID: CB/2008/page_229.pdf-2 | Prediction: 81.67 | Error: None
+[108/243] INCORRECT | ID: AMT/2010/page_99.pdf-2 | Prediction: 13.5% | Error: None
+[109/243] INCORRECT | ID: GS/2014/page_74.pdf-2 | Prediction: 25.4% | Error: None
+[110/243] INCORRECT | ID: AON/2018/page_87.pdf-4 | Prediction: -0.7% | Error: None
+[111/243] CORRECT | ID: GPN/2008/page_78.pdf-3 | Prediction: 81.6% | Error: None
+[112/243] CORRECT | ID: GS/2012/page_142.pdf-4 | Prediction: 35066 | Error: None
+[113/243] CORRECT | ID: GS/2013/page_149.pdf-3 | Prediction: 27885 | Error: None
+[114/243] CORRECT | ID: BLL/2010/page_35.pdf-4 | Prediction: $ 298.5 million | Error: None
+[115/243] INCORRECT | ID: MRO/2013/page_19.pdf-4 | Prediction: 24% | Error: None
+[116/243] INCORRECT | ID: APD/2018/page_121.pdf-2 | Prediction: 1.9 | Error: None
+[117/243] INCORRECT | ID: AWK/2014/page_121.pdf-3 | Prediction: 10.3% | Error: None
+[118/243] INCORRECT | ID: HUM/2017/page_118.pdf-2 | Prediction: 1.16 | Error: None
+[119/243] INCORRECT | ID: UPS/2010/page_52.pdf-3 | Prediction: 12% | Error: None
+[120/243] CORRECT | ID: DISCA/2014/page_64.pdf-2 | Prediction: 133.86% | Error: None
+[121/243] INCORRECT | ID: AAPL/2006/page_100.pdf-1 | Prediction: 829 | Error: None
+[122/243] INCORRECT | ID: K/2013/page_23.pdf-2 | Prediction: 9.9% | Error: None
+[123/243] CORRECT | ID: APD/2016/page_40.pdf-1 | Prediction: 4.9% | Error: None
+[124/243] CORRECT | ID: GS/2013/page_63.pdf-2 | Prediction: -27048 | Error: None
+[125/243] CORRECT | ID: ABMD/2012/page_41.pdf-1 | Prediction: yes | Error: None
+[126/243] INCORRECT | ID: RSG/2018/page_135.pdf-1 | Prediction: 4.8 | Error: None
+[127/243] INCORRECT | ID: ETR/2004/page_212.pdf-2 | Prediction: 3.1% | Error: None
+[128/243] INCORRECT | ID: V/2008/page_180.pdf-3 | Prediction: 3198 | Error: None
+[129/243] INCORRECT | ID: AMT/2008/page_94.pdf-3 | Prediction: -52.4% | Error: None
+[130/243] INCORRECT | ID: C/2009/page_243.pdf-1 | Prediction: 0.96 | Error: None
+[131/243] INCORRECT | ID: EMR/2017/page_78.pdf-1 | Prediction: 10.4 | Error: None
+[132/243] INCORRECT | ID: ILMN/2003/page_58.pdf-3 | Prediction: -30.76% | Error: None
+[133/243] INCORRECT | ID: AMT/2003/page_27.pdf-3 | Prediction: 40% | Error: None
+[134/243] INCORRECT | ID: RSG/2010/page_98.pdf-2 | Prediction: 3.2 | Error: None
+[135/243] CORRECT | ID: MS/2007/page_179.pdf-2 | Prediction: 7.4% | Error: None
+[136/243] INCORRECT | ID: NKE/2009/page_43.pdf-2 | Prediction: 94% | Error: None
+[137/243] INCORRECT | ID: JPM/2012/page_140.pdf-1 | Prediction: 13.2% | Error: None
+[138/243] CORRECT | ID: GS/2014/page_74.pdf-1 | Prediction: 25.1% | Error: None
+[139/243] INCORRECT | ID: AMT/2006/page_104.pdf-2 | Prediction: 22.3% | Error: None
+[140/243] INCORRECT | ID: AOS/2010/page_18.pdf-2 | Prediction: 65.0% | Error: None
+[141/243] INCORRECT | ID: DRE/2008/page_46.pdf-1 | Prediction: 38.5 | Error: None
+[142/243] INCORRECT | ID: ETR/2011/page_301.pdf-3 | Prediction: 150690 | Error: None
+[143/243] INCORRECT | ID: PKG/2005/page_74.pdf-1 | Prediction: 64% | Error: None
+[144/243] INCORRECT | ID: SNA/2007/page_29.pdf-3 | Prediction: 14.3% | Error: None
+[145/243] INCORRECT | ID: PPG/2006/page_42.pdf-2 | Prediction: 10% | Error: None
+[146/243] INCORRECT | ID: HUM/2009/page_105.pdf-2 | Prediction: 32.5% | Error: None
+[147/243] INCORRECT | ID: HOLX/2009/page_151.pdf-2 | Prediction: 45800.3 | Error: None
+[148/243] INCORRECT | ID: RSG/2010/page_98.pdf-1 | Prediction: -50.9 | Error: None
+[149/243] INCORRECT | ID: AMT/2012/page_50.pdf-2 | Prediction: $ 7810000 | Error: None
+[150/243] CORRECT | ID: JPM/2003/page_106.pdf-4 | Prediction: 5.8 | Error: None
+[151/243] INCORRECT | ID: GS/2015/page_188.pdf-3 | Prediction: 45.6% | Error: None
+[152/243] CORRECT | ID: GS/2013/page_220.pdf-4 | Prediction: 148.36% | Error: None
+[153/243] INCORRECT | ID: DVN/2018/page_35.pdf-3 | Prediction: 910% | Error: None
+[154/243] INCORRECT | ID: AAL/2010/page_72.pdf-2 | Prediction: 11.4% | Error: None
+[155/243] CORRECT | ID: TMUS/2017/page_29.pdf-4 | Prediction: 1.89 | Error: None
+[156/243] CORRECT | ID: D/2002/page_87.pdf-2 | Prediction: 7.6% | Error: None
+[157/243] CORRECT | ID: AMT/2003/page_102.pdf-1 | Prediction: 2.17% | Error: None
+[158/243] INCORRECT | ID: BLL/2006/page_67.pdf-4 | Prediction: 30% | Error: None
+[159/243] CORRECT | ID: ETR/2008/page_442.pdf-1 | Prediction: 24000 | Error: None
+[160/243] CORRECT | ID: GS/2012/page_121.pdf-1 | Prediction: 1.6% | Error: None
+[161/243] INCORRECT | ID: MS/2007/page_179.pdf-1 | Prediction: 19.9% | Error: None
+[162/243] INCORRECT | ID: AAL/2013/page_18.pdf-3 | Prediction: 12.7% | Error: None
+[163/243] CORRECT | ID: IPG/2008/page_72.pdf-2 | Prediction: 14.0 | Error: None
+[164/243] INCORRECT | ID: MRO/2006/page_93.pdf-1 | Prediction: 61% | Error: None
+[165/243] INCORRECT | ID: UNP/2010/page_21.pdf-2 | Prediction: 18.5% | Error: None
+[166/243] INCORRECT | ID: MRK/2013/page_125.pdf-3 | Prediction: 3.6 | Error: None
+[167/243] INCORRECT | ID: ABMD/2005/page_29.pdf-1 | Prediction: 3.7% | Error: None
+[168/243] INCORRECT | ID: JPM/2003/page_106.pdf-2 | Prediction: 0.31 | Error: None
+[169/243] INCORRECT | ID: MKTX/2012/page_42.pdf-2 | Prediction: 11.2 | Error: None
+[170/243] INCORRECT | ID: AON/2015/page_96.pdf-4 | Prediction: $ 14.7 | Error: None
+[171/243] INCORRECT | ID: GS/2014/page_40.pdf-1 | Prediction: -1.1% | Error: None
+[172/243] CORRECT | ID: TMUS/2017/page_29.pdf-3 | Prediction: 83333 | Error: None
+[173/243] INCORRECT | ID: MO/2014/page_39.pdf-2 | Prediction: 81.1% | Error: None
+[174/243] INCORRECT | ID: BKNG/2016/page_33.pdf-2 | Prediction: 6.7% | Error: None
+[175/243] INCORRECT | ID: GRMN/2006/page_68.pdf-1 | Prediction: 15477 | Error: None
+[176/243] INCORRECT | ID: CME/2017/page_89.pdf-4 | Prediction: 2.8 | Error: None
+[177/243] INCORRECT | ID: DISH/2010/page_117.pdf-1 | Prediction: 50% | Error: None
+[178/243] INCORRECT | ID: BKR/2017/page_56.pdf-1 | Prediction: -11.2% | Error: None
+[179/243] CORRECT | ID: MSI/2012/page_87.pdf-2 | Prediction: -27.5% | Error: None
+[180/243] INCORRECT | ID: BLL/2010/page_35.pdf-3 | Prediction: -18% | Error: None
+[181/243] INCORRECT | ID: AES/2010/page_227.pdf-2 | Prediction: 11% | Error: None
+[182/243] CORRECT | ID: ADBE/2008/page_74.pdf-3 | Prediction: no | Error: None
+[183/243] INCORRECT | ID: CME/2010/page_123.pdf-3 | Prediction: 2.1% | Error: None
+[184/243] INCORRECT | ID: UA/2011/page_69.pdf-2 | Prediction: 8.9% | Error: None
+[185/243] INCORRECT | ID: NWS/2019/page_116.pdf-2 | Prediction: -104 | Error: None
+[186/243] INCORRECT | ID: AMT/2005/page_102.pdf-1 | Prediction: 4.8 | Error: None
+[187/243] INCORRECT | ID: ABMD/2008/page_86.pdf-2 | Prediction: 34.5% | Error: None
+[188/243] CORRECT | ID: JPM/2003/page_106.pdf-3 | Prediction: 6.25 | Error: None
+[189/243] INCORRECT | ID: LMT/2015/page_89.pdf-2 | Prediction: 1.8% | Error: None
+[190/243] INCORRECT | ID: HOLX/2003/page_52.pdf-1 | Prediction: 20000000 | Error: None
+[191/243] INCORRECT | ID: INTC/2013/page_31.pdf-4 | Prediction: 1% | Error: None
+[192/243] INCORRECT | ID: DVN/2018/page_35.pdf-4 | Prediction: 16.7% | Error: None
+[193/243] CORRECT | ID: GS/2015/page_171.pdf-2 | Prediction: -5.4% | Error: None
+[194/243] INCORRECT | ID: C/2008/page_65.pdf-3 | Prediction: 16% | Error: None
+[195/243] INCORRECT | ID: UPS/2010/page_52.pdf-2 | Prediction: 10% | Error: None
+[196/243] INCORRECT | ID: SNA/2018/page_31.pdf-3 | Prediction: 33143000 | Error: None
+[197/243] INCORRECT | ID: GIS/2017/page_31.pdf-2 | Prediction: 23.3% | Error: None
+[198/243] CORRECT | ID: AON/2007/page_188.pdf-3 | Prediction: 17 | Error: None
+[199/243] CORRECT | ID: GS/2017/page_86.pdf-4 | Prediction: 16609 | Error: None
+[200/243] INCORRECT | ID: IPG/2008/page_72.pdf-3 | Prediction: 10.1% | Error: None
+[201/243] INCORRECT | ID: PNC/2008/page_122.pdf-2 | Prediction: 319 | Error: None
+[202/243] INCORRECT | ID: ETR/2004/page_239.pdf-4 | Prediction: 1.8% | Error: None
+[203/243] INCORRECT | ID: AAL/2014/page_15.pdf-4 | Prediction: 1.83 | Error: None
+[204/243] CORRECT | ID: GS/2017/page_179.pdf-2 | Prediction: 11.5% | Error: None
+[205/243] INCORRECT | ID: RSG/2010/page_57.pdf-2 | Prediction: 1.12 | Error: None
+[206/243] INCORRECT | ID: HIG/2011/page_53.pdf-2 | Prediction: 320 | Error: None
+[207/243] CORRECT | ID: ABMD/2012/page_79.pdf-1 | Prediction: 6.5 | Error: None
+[208/243] INCORRECT | ID: LMT/2014/page_91.pdf-1 | Prediction: 383.3 | Error: None
+[209/243] CORRECT | ID: ETR/2013/page_21.pdf-1 | Prediction: -9.3% | Error: None
+[210/243] INCORRECT | ID: UPS/2012/page_32.pdf-3 | Prediction: -15.4% | Error: None
+[211/243] INCORRECT | ID: GRMN/2008/page_85.pdf-2 | Prediction: 87.8% | Error: None
+[212/243] INCORRECT | ID: FIS/2012/page_48.pdf-2 | Prediction: 4.2% | Error: None
+[213/243] INCORRECT | ID: DG/2005/page_44.pdf-3 | Prediction: 0.5 million | Error: None
+[214/243] CORRECT | ID: AWK/2012/page_117.pdf-1 | Prediction: 121321 | Error: None
+[215/243] INCORRECT | ID: ILMN/2003/page_58.pdf-2 | Prediction: 1.08 | Error: None
+[216/243] INCORRECT | ID: SNA/2018/page_31.pdf-2 | Prediction: 13530000 | Error: None
+[217/243] INCORRECT | ID: PNC/2007/page_92.pdf-1 | Prediction: 18.6% | Error: None
+[218/243] INCORRECT | ID: AAPL/2005/page_43.pdf-2 | Prediction: 2.6% | Error: None
+[219/243] INCORRECT | ID: RSG/2016/page_139.pdf-2 | Prediction: 47.8% | Error: None
+[220/243] INCORRECT | ID: UAA/2016/page_42.pdf-4 | Prediction: 25% | Error: None
+[221/243] INCORRECT | ID: STT/2009/page_127.pdf-1 | Prediction: 121 | Error: None
+[222/243] INCORRECT | ID: MS/2013/page_132.pdf-2 | Prediction: 2.4 | Error: None
+[223/243] INCORRECT | ID: AAL/2014/page_15.pdf-2 | Prediction: 20% | Error: None
+[224/243] INCORRECT | ID: MRO/2004/page_125.pdf-1 | Prediction: 6001 | Error: None
+[225/243] INCORRECT | ID: DRE/2002/page_15.pdf-4 | Prediction: 7.7% | Error: None
+[226/243] INCORRECT | ID: JPM/2014/page_70.pdf-1 | Prediction: 45% | Error: None
+[227/243] INCORRECT | ID: SNA/2007/page_49.pdf-3 | Prediction: 41.4 | Error: None
+[228/243] INCORRECT | ID: SNA/2007/page_29.pdf-2 | Prediction: 46.97% | Error: None
+[229/243] INCORRECT | ID: APD/2018/page_30.pdf-2 | Prediction: 12.5% | Error: None
+[230/243] INCORRECT | ID: ETR/2011/page_301.pdf-2 | Prediction: -40% | Error: None
+[231/243] INCORRECT | ID: BLL/2011/page_32.pdf-2 | Prediction: 7673.3 | Error: None
+[232/243] CORRECT | ID: UPS/2012/page_32.pdf-1 | Prediction: 21.46% | Error: None
+[233/243] INCORRECT | ID: GS/2017/page_179.pdf-1 | Prediction: 4% | Error: None
+[234/243] INCORRECT | ID: BLL/2010/page_35.pdf-1 | Prediction: 635000000/1000=635000000 | Error: None
+[235/243] CORRECT | ID: JPM/2012/page_140.pdf-2 | Prediction: 10% | Error: None
+[236/243] CORRECT | ID: MRO/2013/page_39.pdf-1 | Prediction: yes | Error: None
+[237/243] CORRECT | ID: SLG/2001/page_48.pdf-1 | Prediction: no | Error: None
+[238/243] INCORRECT | ID: MSI/2007/page_70.pdf-3 | Prediction: 14.3% | Error: None
+[239/243] INCORRECT | ID: PPG/2018/page_85.pdf-1 | Prediction: no | Error: None
+[240/243] CORRECT | ID: PPG/2012/page_29.pdf-1 | Prediction: 1073 | Error: None
+[241/243] INCORRECT | ID: GS/2012/page_142.pdf-3 | Prediction: -16% | Error: None
+[242/243] INCORRECT | ID: CME/2017/page_89.pdf-1 | Prediction: -65.7% | Error: None
+[243/243] INCORRECT | ID: CME/2017/page_89.pdf-2 | Prediction: 3.4 | Error: None
+
+========== RETRY SUMMARY ==========
+
+========== DOMAINTUNE FINQA EVALUATION ==========
+Selected examples:       626
+Processed examples:      626
+Successful inferences:   626
+Failed inferences:       0
+Skipped examples:        0
+Correct predictions:     171
+Inference success rate:  100.00%
+Overall accuracy:        27.32%
+
+--- Numeric answers ---
+Correct:                 159/612
+Numeric accuracy:        25.98%
+
+--- Categorical answers ---
+Correct:                 12/14
+Categorical accuracy:    85.71%
+
+Average latency:         2.27 seconds
+=================================================
+
+Results saved to: /home/lucky/domain-tune/experiments/evaluation/hybrid_evaluation.json
